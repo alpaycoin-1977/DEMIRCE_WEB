@@ -4,7 +4,7 @@ DEMİRCE Mimarlık'ın yeni web sitesi. Eski WordPress sitesindeki projeler, met
 
 ## Kavram — “Pafta”
 
-Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi okunur: keten dokulu kâğıt, Fibonacci aralıklı (233 × 144) kesikli ızgara, tek yazı tipi (JetBrains Mono), büyük harf ve iki yana yaslı küçük metin blokları. Kapak hafifçe dönük bir paftadır; ortada DEMİRCE logosu, çevresinde etiketler ve dağınık bloklar. Tamamen gri tonlamalıdır.
+Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi okunur: keten dokulu kâğıt, Fibonacci aralıklı (233 × 144) kesikli ızgara, tek yazı tipi (JetBrains Mono), büyük harf ve iki yana yaslı küçük metin blokları. Sayfa, projelerden oluşan gri tonlamalı kent siluetiyle açılır: “İzmir merkezli bir mimarlık ofisi”. Tamamen gri tonlamalıdır.
 
 Önceki “Cephe” kurgusu korunur: bölümler kot işaretiyle başlar (▽ +12,80 → ±0,00), zeminde kodla çizilen çamlar ve insanlar vardır; Ofis bölümünde Vitruvius, inceleme görsellerinde altın spiral (yalnızca çizgi) yer alır.
 

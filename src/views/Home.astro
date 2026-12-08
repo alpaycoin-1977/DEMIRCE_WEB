@@ -8,13 +8,12 @@
  */
 import { Image, getImage } from 'astro:assets';
 import Book from '~/layouts/Book.astro';
-import Logo from '~/components/Logo.astro';
 import skyline from '~/assets/skyline/skyline.webp';
 import Name from '~/components/Name.astro';
 import Scales from '~/components/Scales.astro';
 import Figure from '~/components/Figure.astro';
 import Vitruvius from '~/components/Vitruvius.astro';
-import { cases, ROMAN } from '~/data/cases';
+import { cases } from '~/data/cases';
 import { indexGroups } from '~/data/monograph';
 import { resolveRef } from '~/data/refs';
 import { services } from '~/data/services';
@@ -23,7 +22,6 @@ import { projects, getProject, type Category } from '~/data/projects';
 import { SITE } from '~/data/site';
 import { projectCover } from '~/lib/images';
 import { rng, FIB, POSES } from '~/lib/geometry';
-import { formatCoords } from '~/lib/text';
 import { u, projectUrl, type Lang } from '~/i18n/ui';
 
 interface Props {
@@ -103,51 +101,20 @@ const packD = pack(works, 13);
 const packM = pack(works.map((w) => ({ c: w.c >= 5 ? 4 : w.c, r: w.r })), 6);
 const boxVars = (d: Box, mo: Box) => `--x:${d.x};--y:${d.y};--c:${d.c};--r:${d.r};--mx:${mo.x};--my:${mo.y};--mc:${mo.c};--mr:${mo.r}`;
 
-// Paftanın kesikli ızgarası: Fibonacci aralıklı, yer yer çift çizgi
-const sheetGrid = (() => {
-  const xs = [0, 89, 233, 377, 466, 610, 754, 843, 987, 1131, 1220, 1364, 1508, 1597];
-  const ys = [0, 89, 144, 233, 322, 377, 466, 555, 610, 699, 788, 843, 932, 987];
-  let d = '';
-  xs.forEach((x, i) => {
-    d += `M${x} 0V1000`;
-    if (i % 4 === 2) d += `M${x + 7} 0V1000`;
-  });
-  ys.forEach((y, i) => {
-    d += `M0 ${y}H1600`;
-    if (i % 5 === 3) d += `M0 ${y + 6}H1600M0 ${y + 13}H1600`;
-  });
-  return d;
-})();
 const awards = timeline.filter((m) => m.kind === 'award').sort((a, b) => b.year - a.year);
 const index = indexGroups().flatMap((g) => g.items);
-const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
 const worksUrl = u(lang === 'tr' ? '/projeler/' : '/en/projects/');
 const officeUrl = u(lang === 'tr' ? '/ofis/' : '/en/studio/');
 
 const c =
   lang === 'tr'
     ? {
-        facade: 'Cephe',
-        tag: 'Doğru soru, doğru zamanda',
         sky1: 'İzmir merkezli bir ',
         sky2: 'mimarlık',
         sky3: ' ofisi',
         skyList: ['Mimarlık', 'İç mimarlık'],
         skyAlt: 'DEMİRCE projelerinden oluşan siyah-beyaz bir kent silueti',
-        a: 'Mimarlık',
-        b: 'İç mimarlık',
-        cc: 'Peyzaj',
-        b1: 'Oran, ışık ve tekrar üzerine kurulu.',
-        b2: 'DEMİRCE’de her proje bir soruyla başlar: arazi, güneş, rüzgâr ve insan.',
-        b3: '1999’dan bu yana İzmir’de; bir otel odasının detayından bir kent adasına kadar mimari, iç mekân ve peyzaj.',
-        b4: 'DEMİRCE daha yalın, daha kalıcı ve yerine ait bir mimarlığı savunur.',
-        q1: 'Doğru soru,',
-        q2: 'doğru zamanda.',
-        statement: `DEMİRCE, ${SITE.founded}’dan bu yana İzmir’de çalışan bir mimarlık ofisidir. Bir otel odasının detayından bir kent adasına kadar her ölçekte; mimariyi, iç mekânı ve peyzajı tek bir düşünce altında ele alır.`,
-        explore: 'Çalışmaları keşfet',
         office: 'Ofis',
-        window: 'Pencereden',
-        note: 'Duvar bir altın dikdörtgendir; pencere, altın spiralin gözüne oturur.',
         deep: 'Derinlemesine',
         deepNote: 'Beş pencere, beş soru',
         officeH: 'Ofis',
@@ -168,27 +135,12 @@ const c =
         all: 'Tüm çalışmalar',
       }
     : {
-        facade: 'Elevation',
-        tag: 'The right question, at the right time',
         sky1: 'An ',
         sky2: 'architecture',
         sky3: ' studio based in İzmir',
         skyList: ['Architecture', 'Interiors'],
         skyAlt: 'A black-and-white city skyline made of DEMİRCE projects',
-        a: 'Architecture',
-        b: 'Interiors',
-        cc: 'Landscape',
-        b1: 'Built on proportion, light and repetition.',
-        b2: 'At DEMİRCE every project begins with a question: land, sun, wind and people.',
-        b3: 'Since 1999 in İzmir; from the detail of a hotel room to a city block — architecture, interiors and landscape.',
-        b4: 'DEMİRCE stands for an architecture that is simpler, lasting and of its place.',
-        q1: 'The right question,',
-        q2: 'at the right time.',
-        statement: `DEMİRCE is an architecture studio that has worked from İzmir since ${SITE.founded}. From the detail of a hotel room to a city block, it treats architecture, interiors and landscape as a single idea.`,
-        explore: 'Explore the work',
         office: 'Studio',
-        window: 'Through the window',
-        note: 'The wall is a golden rectangle; the window sits in the eye of the golden spiral.',
         deep: 'In depth',
         deepNote: 'Five windows, five questions',
         officeH: 'Studio',
@@ -211,40 +163,10 @@ const c =
 ---
 
 <Book lang={lang} alternates={{ tr: '/', en: '/en/' }}>
-  <!-- +16,00 · Pafta (kapak) -->
-  <section class="poster" aria-labelledby="h-name">
-    <div class="sheet">
-      <svg class="sheet-grid" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
-        <path d={sheetGrid} fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
-      </svg>
-      <p class="pb b-handle">DEMİRCE®<br /><span lang="en">@DEMIRCE_NORMS</span></p>
-      <p class="pb blk b1">{c.b1}</p>
-      <p class="pb blk b2">{c.b2}</p>
-      <p class="pb b-web">DEMİRCE®<br /><span lang="en">WWW.DEMIRCE.COM</span></p>
-      <div class="mark">
-        <span class="m-est">EST. {SITE.founded}</span>
-        <span class="m-tag">{c.tag}</span>
-        <h1 id="h-name" class="m-logo">
-          <span class="sr-only">{SITE.name}</span>
-          <span aria-hidden="true"><Logo variant="wordmark" /></span>
-        </h1>
-        <span class="m-a">{c.a}</span>
-        <span class="m-b">{c.b}</span>
-        <span class="m-c">{c.cc}</span>
-      </div>
-      <div class="pb b3">
-        <p class="blk">{c.b3}</p>
-        <a class="b-cta" href={worksUrl}>{c.explore} ↗</a>
-      </div>
-      <p class="pb blk b4">{c.b4}</p>
-      <p class="pb b-coord">DEMİRCE · ALSANCAK<br />{coords}</p>
-    </div>
-  </section>
-
   <!-- Siluet: İzmir merkezli bir mimarlık ofisi -->
   <section class="skyline" aria-labelledby="h-sky">
     <div class="sky-in">
-      <h2 id="h-sky" class="sky-q"><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h2>
+      <h1 id="h-sky" class="sky-q"><span class="sr-only">{SITE.name} — </span><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h1>
       <ul class="sky-list">
         {c.skyList.map((x) => <li>- {x}</li>)}
       </ul>
@@ -368,159 +290,6 @@ const c =
 </Book>
 
 <style>
-  /* ---------- Pafta (kapak) ---------- */
-  .poster {
-    position: relative;
-    height: calc(100svh - var(--header-h));
-    min-height: 620px;
-    overflow: hidden;
-  }
-  .sheet {
-    position: absolute;
-    inset: -6% -4%;
-    background-color: var(--paper);
-    background-image: var(--linen);
-    transform: rotate(-2.4deg);
-    transform-origin: 50% 50%;
-  }
-  .sheet-grid {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: rgb(0 0 0 / 0.3);
-  }
-  .pb {
-    position: absolute;
-    margin: 0;
-    font-size: var(--t-s);
-    font-weight: 500;
-    line-height: 1.45;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-  }
-  .b-handle {
-    left: 27%;
-    top: 9%;
-  }
-  .b1 {
-    left: 6%;
-    top: 24%;
-    width: 17ch;
-  }
-  .b2 {
-    left: 52%;
-    top: 29%;
-    width: 19ch;
-  }
-  .b-web {
-    left: 85%;
-    top: 34%;
-  }
-  .b3 {
-    left: 12%;
-    top: 72%;
-    width: 22ch;
-  }
-  .b3 .blk {
-    margin: 0 0 18px;
-  }
-  .b-cta {
-    display: inline-block;
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-  }
-  .b4 {
-    left: 74%;
-    top: 79%;
-    width: 21ch;
-  }
-  .b-coord {
-    left: 38%;
-    top: 91%;
-  }
-  .mark {
-    position: absolute;
-    left: 50%;
-    top: 52%;
-    width: min(46%, 700px);
-    transform: translate(-50%, -50%);
-  }
-  .m-logo {
-    margin: 0;
-    line-height: 0;
-  }
-  .m-logo :global(.logo) {
-    width: 100%;
-    height: auto;
-  }
-  .mark > span {
-    position: absolute;
-    font-size: var(--t-s);
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .m-est {
-    left: 0;
-    bottom: calc(100% + 10px);
-  }
-  .m-tag {
-    right: 0;
-    bottom: calc(100% + 14px);
-  }
-  .m-a {
-    left: 1%;
-    top: calc(100% + 10px);
-  }
-  .m-b {
-    left: 46%;
-    top: calc(100% + 6px);
-  }
-  .m-c {
-    right: 0;
-    top: calc(100% + 2px);
-  }
-  @media (max-width: 860px) {
-    .poster {
-      height: auto;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .sheet {
-      position: relative;
-      inset: auto;
-      transform: rotate(-2deg);
-      margin: 24px -8% 40px;
-      padding: 40px calc(8% + var(--gutter) + 8px) 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 34px;
-    }
-    .pb,
-    .mark {
-      position: relative;
-      left: auto;
-      top: auto;
-      right: auto;
-      transform: none;
-    }
-    .mark {
-      width: 100%;
-      margin: 42px 0 52px;
-    }
-    .b2,
-    .b4,
-    .b-web {
-      align-self: flex-end;
-    }
-    .m-b {
-      left: 40%;
-    }
-  }
-
   /* ---------- Siluet ---------- */
   /* Fon yok: siluet sayfanın kendi kâğıdı ve ızgarası üzerinde durur */
   .skyline {
