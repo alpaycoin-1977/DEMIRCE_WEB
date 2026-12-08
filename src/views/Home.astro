@@ -9,6 +9,7 @@
 import { Image, getImage } from 'astro:assets';
 import Book from '~/layouts/Book.astro';
 import Logo from '~/components/Logo.astro';
+import skyline from '~/assets/skyline/skyline.webp';
 import Name from '~/components/Name.astro';
 import Scales from '~/components/Scales.astro';
 import Figure from '~/components/Figure.astro';
@@ -128,6 +129,11 @@ const c =
     ? {
         facade: 'Cephe',
         tag: 'Doğru soru, doğru zamanda',
+        sky1: 'İzmir merkezli bir ',
+        sky2: 'mimarlık',
+        sky3: ' ofisi',
+        skyList: ['Mimarlık', 'İç mimarlık'],
+        skyAlt: 'DEMİRCE projelerinden oluşan siyah-beyaz bir kent silueti',
         a: 'Mimarlık',
         b: 'İç mimarlık',
         cc: 'Peyzaj',
@@ -164,6 +170,11 @@ const c =
     : {
         facade: 'Elevation',
         tag: 'The right question, at the right time',
+        sky1: 'An ',
+        sky2: 'architecture',
+        sky3: ' studio based in İzmir',
+        skyList: ['Architecture', 'Interiors'],
+        skyAlt: 'A black-and-white city skyline made of DEMİRCE projects',
         a: 'Architecture',
         b: 'Interiors',
         cc: 'Landscape',
@@ -227,6 +238,17 @@ const c =
       </div>
       <p class="pb blk b4">{c.b4}</p>
       <p class="pb b-coord">DEMİRCE · ALSANCAK<br />{coords}</p>
+    </div>
+  </section>
+
+  <!-- Siluet: İzmir merkezli bir mimarlık ofisi -->
+  <section class="skyline" aria-labelledby="h-sky">
+    <div class="sky-in">
+      <h2 id="h-sky" class="sky-q"><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h2>
+      <ul class="sky-list">
+        {c.skyList.map((x) => <li>- {x}</li>)}
+      </ul>
+      <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="sky-img" />
     </div>
   </section>
 
@@ -496,6 +518,89 @@ const c =
     }
     .m-b {
       left: 40%;
+    }
+  }
+
+  /* ---------- Siluet ---------- */
+  .skyline {
+    background: #1b1b1b;
+    color: #ecebe6;
+  }
+  .sky-in {
+    position: relative;
+    max-width: 2000px;
+    margin-inline: auto;
+  }
+  .sky-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Metin, görseldeki yerine oturur (2000 × 831 tuvale göre) */
+  .sky-q {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 19.6%;
+    z-index: 1;
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 3.05vw, 3.9rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    text-align: center;
+  }
+  .sky-q b {
+    font-weight: 600;
+  }
+  .sky-q .qm {
+    font-weight: 800;
+    margin-inline: 0.12em;
+  }
+  .sky-list {
+    position: absolute;
+    right: 4%;
+    top: 22.4%;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: clamp(0.55rem, 0.62vw, 0.8rem);
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  @media (max-width: 760px) {
+    .sky-in {
+      padding-top: 40px;
+    }
+    .sky-q {
+      position: relative;
+      padding-inline: var(--gutter);
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+    .sky-list {
+      position: relative;
+      right: auto;
+      top: auto;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 0;
+      font-size: 0.625rem;
+    }
+    .sky-img {
+      /* Telefonda üstteki boş gök kırpılır, binalar büyür */
+      width: 150%;
+      max-width: none;
+      margin: -12% 0 0 -25%;
+    }
+    .skyline {
+      overflow: hidden;
     }
   }
 
