@@ -111,6 +111,7 @@ const officeUrl = u(lang === 'tr' ? '/ofis/' : '/en/studio/');
 const c =
   lang === 'tr'
     ? {
+        intro: 'DEMİRCE, 1999’da başlayan mimari yolculuğunu disiplinlerarası ve iş birliğine dayalı bir üretim anlayışıyla sürdürür. Her tasarım problemine araştırmayla başlar; hazır cevaplarla değil, o yere ve o işe özgü fikirlerle ilerler. İç mekândan kentsel tasarıma uzanan her ölçekte işverenin istek ve ihtiyaçlarını gözetir. Mimari proje üretimini Türkiye’nin farklı kentlerinden yurt dışındaki projelere taşımıştır.',
         latest: 'Son projeler',
         latestNote: 'En yeni solda',
         latestPh: '[Proje görseli]',
@@ -141,6 +142,7 @@ const c =
         all: 'Tüm çalışmalar',
       }
     : {
+        intro: 'DEMİRCE continues the architectural journey it began in 1999 with an interdisciplinary, collaborative way of working. Every design problem starts with research and moves forward with ideas specific to the place and the brief, not ready-made answers. At every scale, from interiors to urban design, it keeps the client’s wishes and needs in view. Its architectural work extends from cities across Türkiye to projects abroad.',
         latest: 'Latest projects',
         latestNote: 'Newest on the left',
         latestPh: '[Project image]',
@@ -181,6 +183,15 @@ const c =
         {c.skyList.map((x) => <li>- {x}</li>)}
       </ul>
       <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="sky-img" />
+    </div>
+  </section>
+
+  <!-- Tanıtım metni -->
+  <section class="wrap intro" aria-label={c.officeH}>
+    <p class="intro-k">{c.officeH}</p>
+    <div>
+      <p class="intro-t">{c.intro}</p>
+      <a class="arrow-link" href={officeUrl}>{c.about}</a>
     </div>
   </section>
 
@@ -384,6 +395,31 @@ const c =
     }
     .skyline {
       overflow: hidden;
+    }
+  }
+
+  /* ---------- Tanıtım metni ---------- */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 0.382fr) minmax(0, 0.618fr);
+    gap: clamp(20px, 4vw, 72px);
+    padding-block: clamp(48px, 6vw, 96px) 0;
+  }
+  .intro-k {
+    margin: 0;
+    font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .intro-t {
+    max-width: 44em;
+    margin: 0 0 28px;
+    font-size: var(--t-l);
+    line-height: 1.6;
+  }
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr;
     }
   }
 
