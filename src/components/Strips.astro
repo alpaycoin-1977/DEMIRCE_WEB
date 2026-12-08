@@ -1,0 +1,156 @@
+---
+/**
+ * ŞERİTLER — "Son projeler" düzeni: en soldaki öğe geniş panel, diğerleri
+ * dar dikey şeritler; boş yuvalar kesikli çerçeveli. Sayfanın kendi kâğıdı
+ * ve ızgarası üzerinde durur.
+ */
+import { Image } from 'astro:assets';
+import type { StripItem } from '~/data/latest';
+import { projectUrl, type Lang } from '~/i18n/ui';
+import Name from '~/components/Name.astro';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  title: string;
+  note: string;
+  items: StripItem[];
+  slots: number;
+  placeholder: string;
+  yearPlaceholder: string;
+}
+const { lang, id, title, note, items, slots, placeholder, yearPlaceholder } = Astro.props;
+/** Geniş panel, dar şeridin kaç katı (tasarımdaki 413 / 120) */
+const WIDE = 3.44;
+const first = items[0];
+const empty = Math.max(0, slots - items.length);
+const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
+---
+
+<section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE};--cap:${capW}`}>
+  <header class="st-head">
+    <h2 id={id}>{title}</h2>
+    <span aria-hidden="true">← {note}</span>
+  </header>
+  <ol class="st-row">
+    {
+      items.map((it, i) => {
+        const img = <Image src={it.image} alt={it.title ?? ''} width={it.image.width} loading="lazy" />;
+        return (
+          <li class={`st ${i === 0 ? 'is-wide' : ''}`}>{it.slug ? <a href={projectUrl(it.slug, lang)}>{img}</a> : img}</li>
+        );
+      })
+    }
+    {
+      Array.from({ length: empty }, () => (
+        <li class="st st-ph" aria-hidden="true">
+          <span>{placeholder}</span>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    first && (
+      <p class="st-cap">
+        <span>{first.title ? <Name text={first.title} lang={lang} /> : ''}</span>
+        <span>{first.year ?? yearPlaceholder}</span>
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .strips {
+    padding-block: clamp(48px, 6vw, 96px);
+  }
+  .st-head,
+  .st-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .st-head {
+    margin-bottom: clamp(20px, 2.6vw, 44px);
+  }
+  .st-head h2 {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .st-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1px;
+    aspect-ratio: 1728 / 731;
+  }
+  .st {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .st.is-wide {
+    flex-grow: var(--wide);
+  }
+  .st a {
+    display: block;
+    height: 100%;
+  }
+  .st :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Boş yuva: kesikli çerçeve, altta etiket (dar şeritte kırpılır) */
+  .st-ph {
+    margin-left: -1px;
+    border: 1px dashed var(--ink);
+    border-right-width: 0;
+  }
+  .st-ph:last-child {
+    border-right-width: 1px;
+  }
+  .st-ph span {
+    position: absolute;
+    left: 20%;
+    bottom: 3.6%;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: clamp(0.7rem, 0.5rem + 0.42vw, 1rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .st-cap {
+    width: var(--cap);
+    margin: clamp(14px, 1.4vw, 26px) 0 0;
+  }
+  @media (max-width: 760px) {
+    /* Telefonda şerit yana kayar */
+    .st-row {
+      aspect-ratio: auto;
+      height: 113vw;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      margin-right: calc(-1 * var(--gutter));
+      scrollbar-width: none;
+    }
+    .st {
+      flex: none;
+      width: 19vw;
+      scroll-snap-align: start;
+    }
+    .st.is-wide {
+      width: 64vw;
+    }
+    .st-cap {
+      width: 64vw;
+    }
+  }
+</style>

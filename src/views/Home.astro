@@ -9,6 +9,8 @@
 import { Image, getImage } from 'astro:assets';
 import Book from '~/layouts/Book.astro';
 import skyline from '~/assets/skyline/skyline.webp';
+import Strips from '~/components/Strips.astro';
+import { latest, SLOTS } from '~/data/latest';
 import Name from '~/components/Name.astro';
 import Scales from '~/components/Scales.astro';
 import Figure from '~/components/Figure.astro';
@@ -109,6 +111,10 @@ const officeUrl = u(lang === 'tr' ? '/ofis/' : '/en/studio/');
 const c =
   lang === 'tr'
     ? {
+        latest: 'Son projeler',
+        latestNote: 'En yeni solda',
+        latestPh: '[Proje görseli]',
+        latestYear: '[Yıl]',
         sky1: 'İzmir merkezli bir ',
         sky2: 'mimarlık',
         sky3: ' ofisi',
@@ -135,6 +141,10 @@ const c =
         all: 'Tüm çalışmalar',
       }
     : {
+        latest: 'Latest projects',
+        latestNote: 'Newest on the left',
+        latestPh: '[Project image]',
+        latestYear: '[Year]',
         sky1: 'An ',
         sky2: 'architecture',
         sky3: ' studio based in İzmir',
@@ -173,6 +183,9 @@ const c =
       <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="sky-img" />
     </div>
   </section>
+
+  <!-- Son projeler: en yeni solda -->
+  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} placeholder={c.latestPh} yearPlaceholder={c.latestYear} />
 
   <!-- +12,80 · Derinlemesine: pencereler -->
   <section class="wrap section floor" aria-labelledby="h-deep">
