@@ -41,6 +41,8 @@ const T = {
     menu: 'Menü',
     close: 'Kapat',
     privacy: 'KVKK',
+    dark: 'Koyu görünüm',
+    light: 'Açık görünüm',
     approach: 'Yaklaşım',
     allNotes: 'Tüm notlar',
     contactLine: 'Bir sonraki soruyu birlikte soralım.',
@@ -62,6 +64,8 @@ const T = {
     menu: 'Menu',
     close: 'Close',
     privacy: 'Privacy',
+    dark: 'Dark mode',
+    light: 'Light mode',
     approach: 'Approach',
     allNotes: 'All notes',
     contactLine: 'Let’s ask the next question together.',
@@ -123,7 +127,16 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
     <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <link rel="manifest" href={u('/manifest.webmanifest')} />
     <noscript><style>@media (max-width: 900px) { .head-bar { height: auto !important; flex-wrap: wrap; padding-block: 14px; } .nav-btn { display: none !important; } .nav { width: 100%; margin: 0 !important; } .nav-panel { display: block !important; position: static !important; padding: 8px 0 0 !important; background: none !important; } .nav-panel ul { flex-direction: row !important; flex-wrap: wrap; gap: 4px 18px !important; } .nav-panel a { font: 600 0.6875rem/1.4 var(--sans) !important; letter-spacing: 0.12em !important; padding: 4px 0 !important; } .nav-panel .n, .nav-sign { display: none !important; } }</style></noscript>
-    <meta name="theme-color" content="#e9e8e4" />
+    <meta name="theme-color" content="#ecebe7" data-theme-color />
+    <script is:inline>
+      // Koyu / açık görünüm: kayıtlı seçim varsa boyamadan önce uygulanır
+      (function () {
+        try {
+          var t = localStorage.getItem('demirce-tema');
+          if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title ?? SITE.name} />
@@ -165,6 +178,12 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
               }
               <li class="lang-li">
                 <a href={u(alt[other])} hreflang={other} lang={other} class="lang">{other.toUpperCase()}</a>
+              </li>
+              <li class="theme-li">
+                <button type="button" class="theme-btn" data-theme-btn data-dark={T.dark} data-light={T.light} aria-label={T.dark}>
+                  <span class="theme-ic" aria-hidden="true" />
+                  <span class="theme-t" data-theme-label>{T.dark}</span>
+                </button>
               </li>
             </ul>
             <p class="nav-sign sign" aria-hidden="true"><b>DEMİRCE · ALSANCAK</b><span>{coords}</span></p>
@@ -345,6 +364,38 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       .nav-sign {
         display: none;
       }
+      .theme-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-size: var(--t-xs);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      /* Yarısı dolu daire: açık / koyu */
+      .theme-ic {
+        width: 15px;
+        height: 15px;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+        background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+        transition: transform 0.5s var(--ease);
+      }
+      .theme-btn:hover .theme-ic {
+        transform: rotate(180deg);
+      }
+      .theme-t {
+        display: none;
+      }
       .nav-btn {
         display: none;
         border: 0;
@@ -455,6 +506,15 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
         }
         .lang-li {
           border: 0 !important;
+        }
+        .theme-li {
+          border: 0 !important;
+        }
+        .theme-t {
+          display: inline;
+        }
+        .theme-btn {
+          justify-content: flex-start;
         }
         .nav-panel .lang {
           font-size: var(--t-s) !important;
@@ -762,6 +822,31 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       }
     </style>
     <script>
+      // Koyu / açık görünüm düğmesi
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-btn]');
+      const root = document.documentElement;
+      const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      const syncTheme = () => {
+        const dark = isDark();
+        const next = dark ? themeBtn!.dataset.light! : themeBtn!.dataset.dark!;
+        themeBtn!.setAttribute('aria-label', next);
+        themeBtn!.querySelector('[data-theme-label]')!.textContent = next;
+        document.querySelector('[data-theme-color]')?.setAttribute('content', dark ? '#131312' : '#ecebe7');
+      };
+      if (themeBtn) {
+        syncTheme();
+        themeBtn.addEventListener('click', () => {
+          const to = isDark() ? 'light' : 'dark';
+          root.dataset.theme = to;
+          try {
+            localStorage.setItem('demirce-tema', to);
+          } catch {
+            /* saklanamazsa seçim yalnızca bu sayfada geçerli olur */
+          }
+          syncTheme();
+        });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+      }
       const nav = document.querySelector<HTMLElement>('.nav');
       const btn = nav?.querySelector<HTMLButtonElement>('.nav-btn');
       const setOpen = (open: boolean) => {

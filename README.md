@@ -24,7 +24,8 @@ Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi 
 - **SEO:** Sayfa başına başlık/açıklama, canonical, `hreflang`, Open Graph görselleri, JSON-LD (LocalBusiness, Article, CreativeWork, BreadcrumbList), site haritası, RSS, robots.txt, web uygulaması manifesti.
 - **Eski adresler korunur:** Eski WordPress adreslerinin tümü (`/portfolio/...`, `/portfolyo/`, blog yazıları, `/feed/`) yeni adreslere **301** ile yönlendirilir (`public/.htaccess`, `public/_redirects`).
 - **Erişilebilirlik:** Anlamsal HTML, klavyeyle kullanım, “içeriğe geç” bağlantısı, `prefers-reduced-motion` desteği; menü JavaScript kapalıyken de çalışır.
-- **Gizlilik (KVKK):** Çerez yok, tarayıcıda veri saklanmaz, izleme yok, gömülü üçüncü taraf içerik yok.
+- **Koyu görünüm:** Varsayılan olarak ziyaretçinin sistem ayarını izler; üst menüdeki yarım daire düğmesiyle değiştirilir. Seçim tarayıcıda saklanır (`localStorage`, `demirce-tema`). Renkler `src/styles/book.css` içindeki “Koyu görünüm” bloğundadır.
+- **Gizlilik (KVKK):** Çerez yok, izleme yok, gömülü üçüncü taraf içerik yok. Tarayıcıda yalnızca görünüm tercihi (açık / koyu) saklanır; KVKK metni buna göre güncellendi.
 - **Güvenlik başlıkları:** CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 
 ## Sayfalar

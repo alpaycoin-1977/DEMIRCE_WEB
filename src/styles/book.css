@@ -54,6 +54,55 @@
   --t-mega: clamp(1.9rem, 1rem + 3.4vw, 4rem);
 }
 
+/* ---------- Koyu görünüm ----------
+   Varsayılan: ziyaretçinin sistem ayarı. Üst menüdeki düğme ile değiştirilir;
+   seçim <html data-theme="…"> üzerinde durur ve tarayıcıda saklanır. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #131312;
+  --paper-2: #1c1c1a;
+  --ink: #e9e8e3;
+  --ink-2: #c2c1bb;
+  --muted: #8f8e88;
+  --rule: rgb(233 232 227 / 0.16);
+  --rule-2: rgb(233 232 227 / 0.34);
+  --wall: #2a2a28;
+  --wall-2: #20201f;
+  --land-paper: #131312;
+  --land-ink: #e9e8e3;
+  --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='233' height='144'%3E%3Cpath d='M232.5 0V144M0 143.5H233' stroke='%23fff' stroke-opacity='.17' stroke-width='1' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E");
+  --linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .04' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #131312;
+    --paper-2: #1c1c1a;
+    --ink: #e9e8e3;
+    --ink-2: #c2c1bb;
+    --muted: #8f8e88;
+    --rule: rgb(233 232 227 / 0.16);
+    --rule-2: rgb(233 232 227 / 0.34);
+    --wall: #2a2a28;
+    --wall-2: #20201f;
+    --land-paper: #131312;
+    --land-ink: #e9e8e3;
+    --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='233' height='144'%3E%3Cpath d='M232.5 0V144M0 143.5H233' stroke='%23fff' stroke-opacity='.17' stroke-width='1' stroke-dasharray='3 3' fill='none'/%3E%3C/svg%3E");
+    --linen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .04' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+  }
+}
+/* Koyu görünümde siyah çizimler (ağaçlar) açık renge döner */
+:root[data-theme='dark'] .tree,
+:root[data-theme='dark'] .w-tree {
+  filter: invert(0.92);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tree,
+  :root:not([data-theme='light']) .w-tree {
+    filter: invert(0.92);
+  }
+}
+
 *,
 *::before,
 *::after {
