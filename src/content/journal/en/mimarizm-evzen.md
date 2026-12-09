@@ -8,3 +8,7 @@ tags: ['Press']
 ---
 
 Our **Evzen** project was published as the January feature on **Mimarizm**, the architecture and design platform.
+
+The piece appeared in Mimarizm’s “İlk Yapı” (First Building) series on 3 January 2014: [Evzen Villaları — Mimarizm](https://www.mimarizm.com/ilk-yapi/evzen-villalari_123079) (in Turkish).
+
+Urla, İzmir · Client: Bahadır İnşaat · Built: 2008–2011 · Plot: 8,647 m² · Total built area: 4,324 m²
