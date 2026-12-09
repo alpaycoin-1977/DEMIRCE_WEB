@@ -210,7 +210,7 @@ const c =
       <ul class="sky-list">
         {c.skyList.map((x) => <li>- {x}</li>)}
       </ul>
-      <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="sky-img" />
+      <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="(min-width: 1600px) 1488px, 94vw" loading="lazy" class="sky-img" />
     </div>
   </section>
 
@@ -374,12 +374,15 @@ const c =
   /* Fon yok: siluet sayfanın kendi kâğıdı ve ızgarası üzerinde durur */
   .skyline {
     color: var(--ink);
-    border-bottom: 1px solid var(--ink);
   }
+  /* Siluet menü sınırına oturur: sol kenarı logoyla, sağ kenarı menünün
+     son öğesiyle hizalı (üst çubuktaki .wrap ile aynı genişlik) */
   .sky-in {
     position: relative;
-    max-width: 2000px;
+    width: min(100% - 2 * var(--gutter), var(--maxw) - 2 * var(--gutter));
     margin-inline: auto;
+    border-bottom: 1px solid var(--ink);
+    container-type: inline-size;
   }
   .sky-img {
     display: block;
@@ -396,7 +399,7 @@ const c =
     margin: 0;
     font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
     font-weight: 300;
-    font-size: clamp(1.25rem, 3.05vw, 3.9rem);
+    font-size: clamp(1.25rem, 3.05cqw, 3.9rem);
     line-height: 1;
     letter-spacing: -0.02em;
     text-transform: none;
@@ -417,12 +420,12 @@ const c =
     z-index: 1;
     display: grid;
     justify-items: center;
-    gap: clamp(10px, 1.3vw, 22px);
+    gap: clamp(8px, 1.3cqw, 22px);
     text-align: center;
   }
   .sky-sub p {
     margin: 0;
-    font-size: clamp(0.75rem, 0.95vw, 1.05rem);
+    font-size: clamp(0.75rem, 0.95cqw, 1.05rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -435,7 +438,7 @@ const c =
     padding: 0;
     list-style: none;
     font-family: var(--mono);
-    font-size: clamp(0.55rem, 0.62vw, 0.8rem);
+    font-size: clamp(0.6rem, 0.62cqw, 0.8rem);
     line-height: 1.5;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -443,17 +446,17 @@ const c =
   @media (max-width: 760px) {
     .sky-in {
       padding-top: 40px;
+      overflow: hidden;
     }
     .sky-q {
       position: relative;
-      padding-inline: var(--gutter);
       font-size: 1.55rem;
       line-height: 1.15;
     }
     .sky-sub {
       position: relative;
       top: auto;
-      padding: 14px var(--gutter) 0;
+      padding: 14px 0 0;
     }
     .sky-list {
       position: relative;
@@ -470,9 +473,6 @@ const c =
       width: 150%;
       max-width: none;
       margin: -12% 0 0 -25%;
-    }
-    .skyline {
-      overflow: hidden;
     }
   }
 
