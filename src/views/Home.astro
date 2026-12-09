@@ -26,7 +26,7 @@ import { projects, getProject, type Category } from '~/data/projects';
 import { SITE } from '~/data/site';
 import { projectCover } from '~/lib/images';
 import { rng, FIB, POSES } from '~/lib/geometry';
-import { u, projectUrl, meetingUrl, type Lang } from '~/i18n/ui';
+import { u, projectUrl, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -117,8 +117,7 @@ const c =
         latest: 'Son projeler',
         latestNote: 'En yeni solda',
         latestOpen: 'aç',
-        skySub: 'Otel, konut ve karma kullanım. Doğru soru, doğru zamanda.',
-        meet: 'Ön görüşme isteyin',
+        skySub: 'Otel, konut ve karma kullanım.',
         trustA: 'Ödüller',
         trustB: 'Birlikte çalıştıklarımız',
         process: 'Süreç',
@@ -159,8 +158,7 @@ const c =
         latest: 'Latest projects',
         latestNote: 'Newest on the left',
         latestOpen: 'open',
-        skySub: 'Hospitality, housing and mixed use. The right question, at the right time.',
-        meet: 'Request a first meeting',
+        skySub: 'Hospitality, housing and mixed use.',
         trustA: 'Awards',
         trustB: 'Worked with',
         process: 'Process',
@@ -205,7 +203,6 @@ const c =
       <h1 id="h-sky" class="sky-q"><span class="sr-only">{SITE.name} — </span><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h1>
       <div class="sky-sub">
         <p>{c.skySub}</p>
-        <a class="btn" href={meetingUrl(lang)}>{c.meet} <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="sky-list">
         {c.skyList.map((x) => <li>- {x}</li>)}

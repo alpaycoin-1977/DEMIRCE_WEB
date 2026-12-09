@@ -139,6 +139,7 @@ Deponun varsayılan dalına her gönderimde site **https://alpaycoin-1977.github
 - [ ] **Künye** (`src/data/projects.ts`): `area` (m²) ve `team` alanları eklendi; doldurulan projelerde künyede görünür.
 - [ ] **Ekip** (`src/views/Office.astro`): `people[].bio` ve `team` listesi boş; doldurulunca Ofis sayfasında görünür.
 - [ ] **SSS** (`src/views/Contact.astro`) ve **Süreç** (`src/views/Home.astro` → `steps`): cevaplar ve adımlar taslaktır; özellikle ücretlendirme, süre ve şantiye takibi ifadelerini doğrulayın.
+- [ ] **İlk ekrandaki çağrı (bekliyor):** Ana sayfanın ilk ekranındaki “Ön görüşme isteyin” düğmesi, biçimi beğenilmediği için 9 Aralık 2026'da kaldırıldı. Ön görüşme talebinin ilk ekranda nasıl sunulacağı yeniden kurgulanacak. Sayfa sonu çağrıları ve telefondaki alt çubuk duruyor.
 - [ ] **Ana aksiyon:** tüm çağrılar İletişim sayfasındaki ön görüşme formuna gider (`meetingUrl`, `src/i18n/ui.ts`).
 - [ ] **Kurucular / unvanlar** (`src/views/Office.astro`): eski sitedeki yazılardan derlendi; Alpay Demirci ve Burçin Demirci için unvanları doğrulayın.
 - [ ] **İnceleme metinleri ve şekil altyazıları** (`src/data/cases.ts`): eski proje yazılarından genişletildi; bazı tasvirler görsellere bakılarak yazıldı.
