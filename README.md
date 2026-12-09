@@ -93,6 +93,9 @@ public/
 1. Görselleri `src/assets/projects/<yeni-slug>/` klasörüne `00.webp`, `01.webp`… olarak koyun (`00` kapak). Uzun kenar ~2000 px yeterli.
 2. `src/data/projects.ts` dosyasına bir kayıt ekleyin. Proje otomatik olarak dizine, kesitlere ve kendi levha sayfasına eklenir.
 
+### Proje simgesi
+Her projenin grafik simgesi `src/assets/symbols/<slug>.png` dosyasıdır (eski sitedeki proje amblemleri, 154 × 109). Aynı adla yeni bir dosya koymak yeterlidir; simge proje sayfasında açıklamanın yanında görünür. Site gri tonlamalı olduğu için simgeler de gri görünür.
+
 ### Yeni not eklemek
 `src/content/journal/tr/<slug>.md` ve aynı adla `src/content/journal/en/<slug>.md` oluşturun:
 

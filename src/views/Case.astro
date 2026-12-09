@@ -9,6 +9,7 @@ import { formatCoords } from '~/lib/text';
 import { cases, ROMAN, type Case } from '~/data/cases';
 import { resolveRef } from '~/data/refs';
 import { getProject, countryName } from '~/data/projects';
+import { projectSymbol } from '~/lib/images';
 import { u, projectUrl, type Lang } from '~/i18n/ui';
 
 interface Props {
@@ -21,6 +22,7 @@ const i = cases.indexOf(cs);
 const next = cases[(i + 1) % cases.length];
 const nextP = getProject(next.slug)!;
 const hero = resolveRef(cs.hero, cs.slug);
+const symbol = projectSymbol(cs.slug);
 const place = [p.district?.[lang], p.city?.[lang]].filter(Boolean).join(', ');
 const coords = p.coords ? formatCoords(p.coords[0], p.coords[1], lang) : undefined;
 const L =
@@ -93,6 +95,7 @@ const ld = {
     <div class="wrap">
       <div class="intro">
         <dl class="facts">
+          {symbol && <Image src={symbol} alt={`${p.title[lang]} — ${lang === 'tr' ? 'proje simgesi' : 'project symbol'}`} width={symbol.width} class="symbol" loading="lazy" />}
           {
             facts.map(([k, v]) => (
               <div>
@@ -257,6 +260,11 @@ const ld = {
   .facts dt {
     text-transform: uppercase;
     padding-top: 2px;
+  }
+  .facts :global(.symbol) {
+    width: 154px;
+    height: auto;
+    margin-bottom: 16px;
   }
   .facts dd {
     margin: 0;
