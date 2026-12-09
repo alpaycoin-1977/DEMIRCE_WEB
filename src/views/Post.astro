@@ -29,7 +29,7 @@ const project = post.data.project ? getProject(post.data.project) : undefined;
 >
   <article class="wrap post">
     <header class="head">
-      <p class="sec-head" aria-hidden="true"><span class="n">03</span><b>{lang === 'tr' ? 'Notlar' : 'Notes'}</b><span class="fill"></span><span class="note">{post.data.date.getFullYear()}</span></p>
+      <p class="sec-head" aria-hidden="true"><span class="n">04</span><b>{lang === 'tr' ? 'Notlar' : 'Notes'}</b><span class="fill"></span><span class="note">{post.data.date.getFullYear()}</span></p>
       <a class="label muted back" href={u(lang === 'tr' ? '/gunluk/' : '/en/journal/')}>← {lang === 'tr' ? 'Tüm notlar' : 'All notes'}</a>
       <time class="mono muted" datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
       <h1><Name text={post.data.title} lang={lang} /></h1>

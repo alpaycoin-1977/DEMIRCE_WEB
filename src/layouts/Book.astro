@@ -28,6 +28,9 @@ const { lang, title, description, alternates, image, type = 'website', jsonLd = 
 const T = {
   tr: {
     works: 'Çalışmalar',
+    expertise: 'Uzmanlık',
+    approachPage: 'Yaklaşım',
+    careers: 'Kariyer',
     office: 'Ofis',
     notes: 'Notlar',
     contact: 'İletişim',
@@ -46,6 +49,9 @@ const T = {
   },
   en: {
     works: 'Works',
+    expertise: 'Expertise',
+    approachPage: 'Approach',
+    careers: 'Careers',
     office: 'Studio',
     notes: 'Notes',
     contact: 'Contact',
@@ -66,6 +72,7 @@ const T = {
 const home = u(lang === 'tr' ? '/' : '/en/');
 const nav = [
   { href: u(lang === 'tr' ? '/projeler/' : '/en/projects/'), label: T.works },
+  { href: u(lang === 'tr' ? '/uzmanlik/' : '/en/expertise/'), label: T.expertise },
   { href: u(lang === 'tr' ? '/ofis/' : '/en/studio/'), label: T.office },
   { href: u(lang === 'tr' ? '/gunluk/' : '/en/journal/'), label: T.notes },
   { href: u(lang === 'tr' ? '/iletisim/' : '/en/contact/'), label: T.contact },
@@ -233,6 +240,8 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       </div>
       <div class="wrap foot-bar mono">
         <span>© {SITE.founded}–{year} DEMİRCE MİMARLIK</span>
+        <a href={u(lang === 'tr' ? '/yaklasim/' : '/en/approach/')}>{T.approachPage}</a>
+        <a href={u(lang === 'tr' ? '/kariyer/' : '/en/careers/')}>{T.careers}</a>
         <a href={u(lang === 'tr' ? '/kvkk/' : '/en/privacy/')}>{T.privacy}</a>
         <span class="fb-coords">{coords}</span>
         <a href="#icerik" class="fb-top">{T.top} ↑</a>

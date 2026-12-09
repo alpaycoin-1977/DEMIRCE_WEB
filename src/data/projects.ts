@@ -24,6 +24,10 @@ export interface Project {
   coords?: [number, number];
   year?: number;
   client?: string;
+  /** İnşaat alanı (m²) — biliniyorsa künyede görünür */
+  area?: number;
+  /** Proje ekibi — biliniyorsa künyede görünür */
+  team?: string[];
   award?: L10n;
   status?: L10n;
   scope: L10n<string[]>;

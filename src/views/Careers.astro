@@ -1,0 +1,80 @@
+---
+/** KARİYER — açık çağrı */
+import Book from '~/layouts/Book.astro';
+import PageHead from '~/components/PageHead.astro';
+import { SITE } from '~/data/site';
+import { u, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c =
+  lang === 'tr'
+    ? {
+        title: 'Kariyer',
+        lead: 'İlan beklemeyin. Kapı açık.',
+        who: 'Kimi arıyoruz',
+        whoP: ['Mimar, iç mimar ve peyzaj mimarları. Soru sormayı seven, detayla kent ölçeği arasında gidip gelebilen insanlar.'],
+        send: 'Ne gönderin',
+        list: ['Portfolyo (PDF)', 'Kısa özgeçmiş', 'Hangi alanda çalışmak istediğiniz: otel, konut, karma kullanım, iç mekân'],
+        where: 'Nereye',
+        subject: 'Konu satırına “Kariyer” yazın.',
+        office: 'Ofis',
+        approach: 'Yaklaşım',
+      }
+    : {
+        title: 'Careers',
+        lead: 'Do not wait for a vacancy. The door is open.',
+        who: 'Who we look for',
+        whoP: ['Architects, interior designers and landscape architects. People who like asking questions and can move between a detail and the scale of the city.'],
+        send: 'What to send',
+        list: ['Portfolio (PDF)', 'A short CV', 'The field you would like to work in: hospitality, housing, mixed use, interiors'],
+        where: 'Where',
+        subject: 'Put “Careers” in the subject line.',
+        office: 'Studio',
+        approach: 'Approach',
+      };
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(lang === 'tr' ? 'Kariyer' : 'Careers')}`;
+---
+
+<Book lang={lang} title={c.title} description={`${c.lead} ${c.whoP[0]}`} alternates={{ tr: '/kariyer/', en: '/en/careers/' }}>
+  <PageHead n="+" label={c.title} note={SITE.address.city} title={c.title} lead={c.lead} seed="kariyer" />
+  <div class="wrap">
+    <section class="split" aria-labelledby="k-who">
+      <h2 id="k-who" class="split-k">{c.who}</h2>
+      <div class="split-t">{c.whoP.map((p) => <p>{p}</p>)}</div>
+    </section>
+    <section class="split" aria-labelledby="k-send">
+      <h2 id="k-send" class="split-k">{c.send}</h2>
+      <ul class="dash-list">{c.list.map((x) => <li>{x}</li>)}</ul>
+    </section>
+    <section class="split" aria-labelledby="k-where">
+      <h2 id="k-where" class="split-k">{c.where}</h2>
+      <div class="split-t">
+        <p><a class="k-mail" href={mail} lang="en">{SITE.email}</a></p>
+        <p class="muted k-note">{c.subject}</p>
+      </div>
+    </section>
+    <div class="cta">
+      <p class="cta-q">{c.lead}</p>
+      <div class="cta-links">
+        <a class="arrow-link" href={u(lang === 'tr' ? '/ofis/' : '/en/studio/')}>{c.office}</a>
+        <a class="arrow-link" href={u(lang === 'tr' ? '/yaklasim/' : '/en/approach/')}>{c.approach}</a>
+      </div>
+    </div>
+  </div>
+</Book>
+
+<style>
+  .k-mail {
+    font-size: var(--t-xxl);
+    font-weight: 560;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 2px solid currentColor;
+  }
+  .k-note {
+    font-size: var(--t-m) !important;
+  }
+</style>

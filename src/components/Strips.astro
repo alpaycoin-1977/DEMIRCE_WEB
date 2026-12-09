@@ -1,13 +1,13 @@
 ---
 /**
- * ŞERİTLER — "Son projeler" düzeni: en soldaki öğe geniş panel, diğerleri
- * dar dikey şeritler; boş yuvalar kesikli çerçeveli. Sayfanın kendi kâğıdı
- * ve ızgarası üzerinde durur.
+ * ŞERİTLER — "Son projeler" akordiyonu: açık olan öğe geniş panel, diğerleri
+ * dar dikey şeritler. Üzerine gelince / tıklayınca / klavyeyle şerit açılır.
+ * Boş yuvalar kesikli çerçeveli. Sayfanın kendi kâğıdı üzerinde durur.
  */
 import { Image } from 'astro:assets';
 import type { StripItem } from '~/data/latest';
 import { projectUrl, type Lang } from '~/i18n/ui';
-import Name from '~/components/Name.astro';
+import { brandSafe } from '~/lib/text';
 
 interface Props {
   lang: Lang;
@@ -18,13 +18,15 @@ interface Props {
   slots: number;
   placeholder: string;
   yearPlaceholder: string;
+  namePlaceholder: string;
+  open: string;
 }
-const { lang, id, title, note, items, slots, placeholder, yearPlaceholder } = Astro.props;
+const { lang, id, title, note, items, slots, placeholder, yearPlaceholder, namePlaceholder, open } = Astro.props;
 /** Geniş panel, dar şeridin kaç katı (tasarımdaki 413 / 120) */
 const WIDE = 3.44;
-const first = items[0];
 const empty = Math.max(0, slots - items.length);
 const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
+const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePlaceholder);
 ---
 
 <section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE};--cap:${capW}`}>
@@ -32,14 +34,22 @@ const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
     <h2 id={id}>{title}</h2>
     <span aria-hidden="true">← {note}</span>
   </header>
-  <ol class="st-row">
+  <ol class="st-row" data-acc>
     {
-      items.map((it, i) => {
-        const img = <Image src={it.image} alt={it.title ?? ''} width={it.image.width} loading="lazy" />;
-        return (
-          <li class={`st ${i === 0 ? 'is-wide' : ''}`}>{it.slug ? <a href={projectUrl(it.slug, lang)}>{img}</a> : img}</li>
-        );
-      })
+      items.map((it, i) => (
+        <li class={`st ${i === 0 ? 'is-open' : ''} ${it.image.width < 300 ? 'is-thin' : ''}`}>
+          <button
+            type="button"
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-label={`${it.title ?? `${title} ${i + 1}`} — ${open}`}
+            data-name={label(it)}
+            data-year={it.year ?? yearPlaceholder}
+            data-href={it.slug ? projectUrl(it.slug, lang) : undefined}
+          >
+            <Image src={it.image} alt="" width={it.image.width} loading="lazy" />
+          </button>
+        </li>
+      ))
     }
     {
       Array.from({ length: empty }, () => (
@@ -50,14 +60,44 @@ const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
     }
   </ol>
   {
-    first && (
-      <p class="st-cap">
-        <span>{first.title ? <Name text={first.title} lang={lang} /> : ''}</span>
-        <span>{first.year ?? yearPlaceholder}</span>
+    items[0] && (
+      <p class="st-cap" aria-live="polite">
+        <span data-cap-name set:html={label(items[0])} />
+        <span data-cap-year>{items[0].year ?? yearPlaceholder}</span>
       </p>
     )
   }
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-acc]').forEach((row) => {
+    const items = [...row.querySelectorAll<HTMLElement>('.st:not(.st-ph)')];
+    const cap = row.parentElement!;
+    const name = cap.querySelector<HTMLElement>('[data-cap-name]');
+    const year = cap.querySelector<HTMLElement>('[data-cap-year]');
+    const show = (li: HTMLElement) => {
+      if (li.classList.contains('is-open')) return;
+      items.forEach((x) => {
+        const on = x === li;
+        x.classList.toggle('is-open', on);
+        x.querySelector('button')!.setAttribute('aria-expanded', String(on));
+      });
+      const b = li.querySelector<HTMLElement>('button')!;
+      if (name) name.innerHTML = b.dataset.name || '';
+      if (year) year.textContent = b.dataset.year || '';
+    };
+    items.forEach((li) => {
+      const b = li.querySelector<HTMLElement>('button')!;
+      b.addEventListener('click', () => {
+        // Açık panele ikinci tıklama: varsa proje sayfasına gider
+        if (li.classList.contains('is-open') && b.dataset.href) location.href = b.dataset.href;
+        else show(li);
+      });
+      b.addEventListener('focus', () => show(li));
+      if (matchMedia('(hover: hover)').matches) li.addEventListener('mouseenter', () => show(li));
+    });
+  });
+</script>
 
 <style>
   .strips {
@@ -95,18 +135,39 @@ const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
     min-width: 0;
     position: relative;
     overflow: hidden;
+    transition: flex-grow 0.7s var(--ease);
   }
-  .st.is-wide {
+  .st.is-open {
     flex-grow: var(--wide);
   }
-  .st a {
+  .st button {
     display: block;
+    width: 100%;
     height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .st button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
   }
   .st :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* Asıl görseli henüz gelmemiş (yalnızca dar kesiti olan) öğe: açılınca
+     kesit kendi ölçüsünde kalır, kalan alan kesikli çerçevedir */
+  .st.is-thin.is-open {
+    outline: 1px dashed var(--ink);
+    outline-offset: -1px;
+  }
+  .st.is-thin.is-open :global(img) {
+    width: auto;
+    max-width: none;
+    object-fit: contain;
   }
   /* Boş yuva: kesikli çerçeve, altta etiket (dar şeritte kırpılır) */
   .st-ph {
@@ -131,22 +192,26 @@ const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
     width: var(--cap);
     margin: clamp(14px, 1.4vw, 26px) 0 0;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .st {
+      transition: none;
+    }
+  }
   @media (max-width: 760px) {
-    /* Telefonda şerit yana kayar */
+    /* Telefonda şerit yana kayar; dokununca açılır */
     .st-row {
       aspect-ratio: auto;
       height: 113vw;
       overflow-x: auto;
-      scroll-snap-type: x proximity;
       margin-right: calc(-1 * var(--gutter));
       scrollbar-width: none;
     }
     .st {
       flex: none;
       width: 19vw;
-      scroll-snap-align: start;
+      transition: width 0.6s var(--ease);
     }
-    .st.is-wide {
+    .st.is-open {
       width: 64vw;
     }
     .st-cap {

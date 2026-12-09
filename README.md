@@ -35,6 +35,11 @@ Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi 
 | `/projeler/` | `/en/projects/` | Derinlemesine incelemeler + dizin + kesitler |
 | `/projeler/<slug>/` | `/en/projects/<slug>/` | 5 inceleme (bölümler, numaralı şekiller, künye) veya sade “levha” sayfası |
 | `/ofis/` | `/en/studio/` | Ofis, çalışma biçimi, çalışma alanları, kurucular, kayıt (ödüller, yayınlar, sergiler) |
+| `/uzmanlik/` | `/en/expertise/` | Üç alan (Otel, Konut, Karma kullanım), Yatırım öncesi hizmeti, hizmet listesi |
+| `/uzmanlik/<alan>/` | `/en/expertise/<field>/` | Alan sayfası: iddia, yaklaşım, ne yapıyoruz, o türdeki işler |
+| `/uzmanlik/yatirim-oncesi/` | `/en/expertise/pre-investment/` | Arsa okuması ve program: dört adım, Borncity örneği |
+| `/yaklasim/` | `/en/approach/` | Yaklaşım yazısı: Soru, Yer, Oran, Yalınlık, Bütünlük, Sorumluluk |
+| `/kariyer/` | `/en/careers/` | Açık çağrı |
 | `/gunluk/` | `/en/journal/` | Notlar (eski blogdan 14 yazı) |
 | `/iletisim/` | `/en/contact/` | Adres, telefon, e-posta, form |
 | `/kvkk/` | `/en/privacy/` | KVKK aydınlatma metni |
@@ -125,6 +130,10 @@ Deponun varsayılan dalına her gönderimde site **https://alpaycoin-1977.github
 
 ## Yayından önce kontrol edilmesi gerekenler
 - [ ] **Yaklaşım metinleri** (`src/data/approach.ts`): beş ilkenin başlıkları ofisin kendi ifadeleri; kısa açıklamaları yeni yazıldı, gözden geçirin.
+- [ ] **Uzmanlık ve Yaklaşım metinleri** (`src/data/expertise.ts`, `src/views/Approach.astro`, `src/views/Careers.astro`): yeni yazıldı; iddiaları ve adımları gözden geçirin.
+- [ ] **Son projeler** (`src/data/latest.ts`): görseller tasarım ekran görüntüsünden kesildi; asıl görselleri, proje adlarını ve yılları ekleyin.
+- [ ] **Künye** (`src/data/projects.ts`): `area` (m²) ve `team` alanları eklendi; doldurulan projelerde künyede görünür.
+- [ ] **Ekip** (`src/views/Office.astro`): `people[].bio` ve `team` listesi boş; doldurulunca Ofis sayfasında görünür.
 - [ ] **Kurucular / unvanlar** (`src/views/Office.astro`): eski sitedeki yazılardan derlendi; Alpay Demirci ve Burçin Demirci için unvanları doğrulayın.
 - [ ] **İnceleme metinleri ve şekil altyazıları** (`src/data/cases.ts`): eski proje yazılarından genişletildi; bazı tasvirler görsellere bakılarak yazıldı.
 - [ ] **Yüksek çözünürlüklü görseller:** özellikle Mezitli görselleri eski sitede düşük çözünürlüklü; ofisteki asıl görseller monografi düzenini çok güçlendirir.

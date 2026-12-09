@@ -1,0 +1,124 @@
+---
+/** YATIRIM ÖNCESİ — arsa okuması ve program */
+import Book from '~/layouts/Book.astro';
+import PageHead from '~/components/PageHead.astro';
+import ProjectGrid from '~/components/ProjectGrid.astro';
+import { preInvest as d, preInvestUrl, sectors, sectorUrl } from '~/data/expertise';
+import { getCase } from '~/data/cases';
+import { getProject } from '~/data/projects';
+import { u, projectUrl, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ex = getProject(d.example)!;
+const exCase = getCase(d.example);
+const c =
+  lang === 'tr'
+    ? { label: 'Uzmanlık', why: 'Neden', how: 'Nasıl', example: 'Örnek', cta: 'Arsanız için ilk soruyu birlikte soralım.', contact: 'İletişim', read: 'İncelemeyi oku' }
+    : { label: 'Expertise', why: 'Why', how: 'How', example: 'Example', cta: 'Let’s ask the first question about your site together.', contact: 'Contact', read: 'Read the study' };
+---
+
+<Book lang={lang} title={`${d.title[lang]} — ${c.label}`} description={`${d.claim[lang]} ${d.body[lang][1]}`} alternates={{ tr: preInvestUrl('tr'), en: preInvestUrl('en') }} running={`${c.label} — ${d.title[lang]}`}>
+  <PageHead n="00" label={c.label} note="±0,00" title={d.title[lang]} lead={d.claim[lang]} seed="yatirim-oncesi" />
+
+  <div class="wrap">
+    <section class="split" aria-labelledby="h-why">
+      <h2 id="h-why" class="split-k">{c.why}</h2>
+      <div class="split-t">{d.body[lang].map((p) => <p>{p}</p>)}</div>
+    </section>
+  </div>
+
+  <section class="wrap section" aria-labelledby="h-how">
+    <h2 id="h-how" class="kicker"><b>{c.how}</b><span>01 — 04</span></h2>
+    <ol class="steps">
+      {
+        d.steps.map((s, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title[lang]}</h3>
+            <p>{s.body[lang]}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-ex">
+    <h2 id="h-ex" class="kicker"><b>{c.example}</b><span>{ex.title[lang]}</span></h2>
+    <div class="ex">
+      {exCase && <p class="ex-q"><a href={projectUrl(ex.slug, lang)}>{exCase.question[lang]}</a></p>}
+      <ProjectGrid lang={lang} items={[ex]} />
+    </div>
+    <div class="cta">
+      <p class="cta-q">{d.claim[lang]}</p>
+      <div class="cta-links">
+        <a class="arrow-link" href={u(lang === 'tr' ? '/iletisim/' : '/en/contact/')}>{c.contact}</a>
+        {sectors.map((o) => <a class="arrow-link" href={sectorUrl(o, lang)}>{o.title[lang]}</a>)}
+      </div>
+    </div>
+  </section>
+</Book>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 40px);
+  }
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+  }
+  .steps h3 {
+    font-size: var(--t-xl);
+  }
+  .steps p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .ex {
+    display: grid;
+    grid-template-columns: minmax(0, 0.618fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 72px);
+    align-items: start;
+  }
+  .ex-q {
+    margin: 0;
+    font-size: var(--t-xxl);
+    font-weight: 560;
+    line-height: 1.08;
+    text-transform: uppercase;
+  }
+  .ex-q a {
+    text-decoration: none;
+  }
+  .ex-q a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .ex :global(.pg) {
+    grid-template-columns: 1fr;
+  }
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ex {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

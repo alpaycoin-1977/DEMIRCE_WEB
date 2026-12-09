@@ -1,0 +1,170 @@
+---
+/** UZMANLIK — üç alan, yatırım öncesi hizmet ve hizmet listesi */
+import Book from '~/layouts/Book.astro';
+import PageHead from '~/components/PageHead.astro';
+import { sectors, sectorUrl, preInvest, preInvestUrl } from '~/data/expertise';
+import { services } from '~/data/services';
+import { u, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c =
+  lang === 'tr'
+    ? {
+        title: 'Uzmanlık',
+        lead: 'Her işi yapmıyoruz. Üç alanda derinleşiyoruz: otel, konut ve karma kullanım.',
+        sectors: 'Alanlar',
+        before: 'Hizmet',
+        services: 'Hizmetler',
+        servicesNote: 'Konseptten detaya',
+        cta: 'Bir sonraki soruyu birlikte soralım.',
+        contact: 'İletişim',
+        see: 'İncele',
+      }
+    : {
+        title: 'Expertise',
+        lead: 'We do not do everything. We go deep in three fields: hospitality, housing and mixed use.',
+        sectors: 'Fields',
+        before: 'Service',
+        services: 'Services',
+        servicesNote: 'From concept to detail',
+        cta: 'Let’s ask the next question together.',
+        contact: 'Contact',
+        see: 'View',
+      };
+---
+
+<Book lang={lang} title={c.title} description={c.lead} alternates={{ tr: '/uzmanlik/', en: '/en/expertise/' }}>
+  <PageHead n="02" label={c.title} note="φ" title={c.title} lead={c.lead} seed="uzmanlik" />
+
+  <section class="wrap" aria-labelledby="h-sec">
+    <h2 id="h-sec" class="kicker"><b>{c.sectors}</b><span>01 — 03</span></h2>
+    <ol class="rows">
+      {
+        sectors.map((s, i) => (
+          <li>
+            <a href={sectorUrl(s, lang)}>
+              <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="r-t">{s.title[lang]}</span>
+              <span class="r-c">{s.claim[lang]}</span>
+              <span class="r-a" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={preInvestUrl(lang)}>
+          <span class="mono muted">{c.before}</span>
+          <span class="r-t">{preInvest.title[lang]}</span>
+          <span class="r-c">{preInvest.claim[lang]}</span>
+          <span class="r-a" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="h-srv">
+    <h2 id="h-srv" class="kicker"><b>{c.services}</b><span>{c.servicesNote}</span></h2>
+    <ol class="srv">
+      {
+        services.map((sv, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{sv.title[lang]}</h3>
+            <p>{sv.body[lang]}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="cta">
+      <p class="cta-q">{c.cta}</p>
+      <div class="cta-links"><a class="arrow-link" href={u(lang === 'tr' ? '/iletisim/' : '/en/contact/')}>{c.contact}</a></div>
+    </div>
+  </section>
+</Book>
+
+<style>
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 0.9fr) minmax(0, 1.4fr) 28px;
+    gap: clamp(12px, 2vw, 32px);
+    align-items: baseline;
+    padding-block: clamp(20px, 2.6vw, 36px);
+    border-bottom: 1px dashed var(--rule-2);
+    text-decoration: none;
+  }
+  .rows li:first-child a {
+    padding-top: 0;
+  }
+  .r-t {
+    font-size: var(--t-mega);
+    font-weight: 560;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .r-c {
+    font-size: var(--t-l);
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .r-a {
+    font-size: var(--t-xl);
+    transition: transform 0.35s var(--ease);
+  }
+  .rows a:hover .r-a {
+    transform: translate(3px, -3px);
+  }
+  .rows a:hover .r-t {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .srv {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.4vw, 56px) clamp(20px, 3vw, 56px);
+  }
+  .srv li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+  }
+  .srv h3 {
+    font-size: var(--t-l);
+  }
+  .srv p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .rows a {
+      grid-template-columns: 1fr 28px;
+      gap: 8px 12px;
+    }
+    .rows a > .mono,
+    .r-t,
+    .r-c {
+      grid-column: 1;
+    }
+    .r-a {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .srv {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -10,22 +10,35 @@ interface Props {
 }
 const { lang } = Astro.props;
 const groups = indexGroups();
+const cityOf = (e: { place?: Record<Lang, string> }) => e.place?.[lang].split(/ · |, /).pop()?.trim() ?? '';
+const cities = [...new Set(groups.flatMap((g) => g.items.map(cityOf)).filter(Boolean))].sort((a, b) => a.localeCompare(b, lang));
 const thumbs: Record<string, string> = {};
 for (const g of groups)
   for (const e of g.items)
     if (e.slug) thumbs[e.slug] = (await getImage({ src: projectCover(e.slug), width: 420, format: 'webp', quality: 70 })).src;
 ---
 
+<div data-filter-root>
+  <div class="chips" role="group" aria-label={lang === 'tr' ? 'Türe göre süz' : 'Filter by type'}>
+    <span class="chips-k">{lang === 'tr' ? 'Tür' : 'Type'}</span>
+    <button type="button" data-chip="" data-axis="type" aria-pressed="true">{lang === 'tr' ? 'Tümü' : 'All'}</button>
+    {groups.map((g) => <button type="button" data-chip={g.name[lang]} data-axis="type" aria-pressed="false">{g.name[lang]}</button>)}
+  </div>
+  <div class="chips" role="group" aria-label={lang === 'tr' ? 'Yere göre süz' : 'Filter by place'}>
+    <span class="chips-k">{lang === 'tr' ? 'Yer' : 'Place'}</span>
+    <button type="button" data-chip="" data-axis="place" aria-pressed="true">{lang === 'tr' ? 'Tümü' : 'All'}</button>
+    {cities.map((c) => <button type="button" data-chip={c} data-axis="place" aria-pressed="false">{c}</button>)}
+  </div>
 <div class="index" data-index>
   {
     groups.map((g) => (
-      <section class="grp">
+      <section class="grp" data-group>
         <h3 class="small gname">{g.name[lang]}</h3>
         <ul>
           {g.items.map((e) => {
             const href = e.slug ? projectUrl(e.slug, lang) : e.post ? postUrl(e.post, lang) : undefined;
             return (
-              <li>
+              <li data-item data-type={g.name[lang]} data-place={cityOf(e)}>
                 {href ? (
                   <a href={href} data-thumb={e.slug ? thumbs[e.slug] : undefined}>
                     {e.name[lang]}
@@ -43,6 +56,13 @@ for (const g of groups)
   }
   <img class="peek" alt="" aria-hidden="true" data-peek />
 </div>
+</div>
+
+
+<script>
+  import { initFilters } from '~/scripts/filter';
+  initFilters();
+</script>
 
 <style>
   .index {

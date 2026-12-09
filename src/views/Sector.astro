@@ -1,0 +1,56 @@
+---
+/** Sektör sayfası: iddia, yaklaşım, ne yapıyoruz, seçilmiş işler */
+import Book from '~/layouts/Book.astro';
+import PageHead from '~/components/PageHead.astro';
+import ProjectGrid from '~/components/ProjectGrid.astro';
+import { sectors, sectorUrl, preInvest, preInvestUrl, type Sector } from '~/data/expertise';
+import { projects } from '~/data/projects';
+import { u, type Lang } from '~/i18n/ui';
+
+interface Props {
+  sector: Sector;
+  lang: Lang;
+}
+const { sector: s, lang } = Astro.props;
+const items = projects.filter((p) => p.categories.includes(s.category));
+const others = sectors.filter((x) => x.key !== s.key);
+const c =
+  lang === 'tr'
+    ? { label: 'Uzmanlık', approach: 'Yaklaşım', what: 'Ne yapıyoruz', works: 'Seçilmiş işler', cta: 'Bu ölçekte bir yatırım mı planlıyorsunuz?', contact: 'İletişim', also: 'Diğer alanlar' }
+    : { label: 'Expertise', approach: 'Approach', what: 'What we do', works: 'Selected work', cta: 'Planning an investment at this scale?', contact: 'Contact', also: 'Other fields' };
+const n = String(sectors.indexOf(s) + 1).padStart(2, '0');
+---
+
+<Book
+  lang={lang}
+  title={`${s.title[lang]} — ${c.label}`}
+  description={`${s.claim[lang]} ${s.body[lang][0]}`}
+  alternates={{ tr: sectorUrl(s, 'tr'), en: sectorUrl(s, 'en') }}
+  running={`${c.label} ${n} — ${s.title[lang]}`}
+>
+  <PageHead n={n} label={c.label} note={`${n} / 03`} title={s.title[lang]} lead={s.claim[lang]} seed={`uzmanlik-${s.key}`} />
+
+  <div class="wrap">
+    <section class="split" aria-labelledby="h-ap">
+      <h2 id="h-ap" class="split-k">{c.approach}</h2>
+      <div class="split-t">{s.body[lang].map((p) => <p>{p}</p>)}</div>
+    </section>
+    <section class="split" aria-labelledby="h-wh">
+      <h2 id="h-wh" class="split-k">{c.what}</h2>
+      <ul class="dash-list">{s.points[lang].map((p) => <li>{p}</li>)}</ul>
+    </section>
+  </div>
+
+  <section class="wrap section" aria-labelledby="h-wk">
+    <h2 id="h-wk" class="kicker"><b>{c.works}</b><span>{s.title[lang]}</span></h2>
+    <ProjectGrid lang={lang} items={items} />
+    <div class="cta">
+      <p class="cta-q">{c.cta}</p>
+      <div class="cta-links">
+        <a class="arrow-link" href={u(lang === 'tr' ? '/iletisim/' : '/en/contact/')}>{c.contact}</a>
+        <a class="arrow-link" href={preInvestUrl(lang)}>{preInvest.title[lang]}</a>
+        {others.map((o) => <a class="arrow-link" href={sectorUrl(o, lang)}>{o.title[lang]}</a>)}
+      </div>
+    </div>
+  </section>
+</Book>

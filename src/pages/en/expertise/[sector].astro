@@ -1,0 +1,10 @@
+---
+import type { GetStaticPaths } from 'astro';
+import V from '~/views/Sector.astro';
+import { sectors, type Sector } from '~/data/expertise';
+
+export const getStaticPaths: GetStaticPaths = () => sectors.map((s) => ({ params: { sector: s.slug.en }, props: { s } }));
+const { s } = Astro.props as { s: Sector };
+---
+
+<V sector={s} lang="en" />

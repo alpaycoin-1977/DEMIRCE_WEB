@@ -1,0 +1,109 @@
+---
+/** YAKLAŞIM — ofisin düşünme biçimi, ara başlıklı tek yazı */
+import Book from '~/layouts/Book.astro';
+import PageHead from '~/components/PageHead.astro';
+import Vitruvius from '~/components/Vitruvius.astro';
+import { u, type Lang } from '~/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c =
+  lang === 'tr'
+    ? {
+        title: 'Yaklaşım',
+        lead: 'Doğru soru, doğru zamanda.',
+        parts: [
+          { k: 'Soru', p: ['Her iş bir soruyla başlar. Bir okul bir kentin omurgası olabilir mi? Yoğunluk ile konfor bir arada var olabilir mi? Rezidans gerçekte nedir?', 'Soruyu doğru kurmak cevabın yarısıdır. Diğer yarısı zamandır: soru, karar verilmeden önce sorulur.'] },
+          { k: 'Yer', p: ['Topoğrafya, güneş, hâkim rüzgâr, manzara ve komşuluk ilk tasarım girdilerimizdir. Arsa boş bir sayfa değildir; önce okunur.', 'Yapı yerine oturmalı ve bulunduğu yeri iyileştirmelidir.'] },
+          { k: 'Oran', p: ['İnsan ölçüdür. Vitruvius’un çemberi ve karesi, bedenin oranlarını mekâna taşır.', 'Fibonacci dizisi doğanın büyüme kuralıdır. Altın oran duvardan pencereye, plandan detaya aynı düzeni kurar. Güzellik bir süs değil, bir orandır.'] },
+          { k: 'Yalınlık', p: ['Az sayıda doğru karar. Bir otel odasında tek bir metal profil kimi yerde askı, kimi yerde aydınlatma olur.', 'Eklenecek bir şey kalmadığında değil, çıkarılacak bir şey kalmadığında dururuz.'] },
+          { k: 'Bütünlük', p: ['Mimari, iç mekân ve çevre düzeni ayrı işler değil, aynı düşüncenin ölçekleridir. 1:20 detaydan 1:5000 kent adasına tek bir konsept.'] },
+          { k: 'Sorumluluk', p: ['Dünya kaynaklarına saygılı mekânlar üretmek bir tercih değil, işin kendisidir. Mimarlık, düşünsel yanıyla kurama, üretilebilirliğiyle pratiğe bağlı bir organizmadır.'] },
+        ],
+        quote: '“DEMİRCE, sadece bir ofis adı değil, bizim için bir yaşama biçimi.”',
+        by: 'Alpay Demirci',
+        vit: 'Vitruvius: çember, kare ve insan',
+        cta: 'Bir sonraki soruyu birlikte soralım.',
+        contact: 'İletişim',
+        works: 'Çalışmalar',
+        office: 'Ofis',
+      }
+    : {
+        title: 'Approach',
+        lead: 'The right question, at the right time.',
+        parts: [
+          { k: 'Question', p: ['Every project starts with a question. Can a school become the backbone of a city? Can density and comfort coexist? What is a residence, really?', 'Framing the question well is half the answer. The other half is timing: the question is asked before the decision is made.'] },
+          { k: 'Place', p: ['Topography, sun, prevailing wind, view and neighbours are our first design inputs. A site is not a blank page; it is read first.', 'A building should sit in its place and leave that place better.'] },
+          { k: 'Proportion', p: ['The human being is the measure. Vitruvius’s circle and square carry the proportions of the body into space.', 'The Fibonacci sequence is nature’s rule of growth. The golden ratio sets the same order from wall to window, from plan to detail. Beauty is not an ornament. It is a proportion.'] },
+          { k: 'Simplicity', p: ['A few right decisions. In a hotel room a single metal profile is a clothes rail here and a light there.', 'We stop not when there is nothing left to add, but when there is nothing left to take away.'] },
+          { k: 'Wholeness', p: ['Architecture, interiors and landscape are not separate jobs but scales of the same idea. One concept from a 1:20 detail to a 1:5000 city block.'] },
+          { k: 'Responsibility', p: ['Making spaces that respect the world’s resources is not a choice; it is the work itself. Architecture is an organism tied to theory in its thinking and to practice in its buildability.'] },
+        ],
+        quote: '“DEMİRCE is not just the name of an office; for us it is a way of life.”',
+        by: 'Alpay Demirci',
+        vit: 'Vitruvius: circle, square and figure',
+        cta: 'Let’s ask the next question together.',
+        contact: 'Contact',
+        works: 'Works',
+        office: 'Studio',
+      };
+---
+
+<Book lang={lang} title={c.title} description={`${c.lead} ${c.parts[0].p[1]}`} alternates={{ tr: '/yaklasim/', en: '/en/approach/' }}>
+  <PageHead n="φ" label={c.title} note="1,618" title={c.title} lead={c.lead} seed="yaklasim" />
+
+  <div class="wrap">
+    {
+      c.parts.map((part, i) => (
+        <section class="split" aria-labelledby={`ap-${i}`}>
+          <h2 id={`ap-${i}`} class="split-k">
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span> {part.k}
+          </h2>
+          <div class="split-t">
+            {part.p.map((p) => (
+              <p>{p}</p>
+            ))}
+            {i === 2 && <Vitruvius class="ap-vit" label={c.vit} />}
+          </div>
+        </section>
+      ))
+    }
+    <blockquote class="ap-q">
+      <p>{c.quote}</p>
+      <footer class="mono muted">— {c.by}</footer>
+    </blockquote>
+    <div class="cta">
+      <p class="cta-q">{c.cta}</p>
+      <div class="cta-links">
+        <a class="arrow-link" href={u(lang === 'tr' ? '/iletisim/' : '/en/contact/')}>{c.contact}</a>
+        <a class="arrow-link" href={u(lang === 'tr' ? '/projeler/' : '/en/projects/')}>{c.works}</a>
+        <a class="arrow-link" href={u(lang === 'tr' ? '/ofis/' : '/en/studio/')}>{c.office}</a>
+      </div>
+    </div>
+  </div>
+</Book>
+
+<style>
+  .split-k .mono {
+    margin-right: 10px;
+  }
+  .split-t :global(.ap-vit) {
+    max-width: 380px;
+    margin-top: 40px;
+  }
+  .ap-q {
+    margin: clamp(48px, 6vw, 96px) 0 0;
+    padding-top: clamp(36px, 4.5vw, 72px);
+    border-top: 1px dashed var(--rule-2);
+  }
+  .ap-q p {
+    max-width: 24em;
+    margin: 0 0 14px;
+    font-size: var(--t-xxl);
+    font-weight: 560;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+</style>

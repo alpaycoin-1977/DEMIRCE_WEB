@@ -11,6 +11,7 @@ import Book from '~/layouts/Book.astro';
 import skyline from '~/assets/skyline/skyline.webp';
 import Strips from '~/components/Strips.astro';
 import { latest, SLOTS } from '~/data/latest';
+import { sectors, sectorUrl, preInvest, preInvestUrl } from '~/data/expertise';
 import Name from '~/components/Name.astro';
 import Scales from '~/components/Scales.astro';
 import Figure from '~/components/Figure.astro';
@@ -116,6 +117,8 @@ const c =
         latestNote: 'En yeni solda',
         latestPh: '[Proje görseli]',
         latestYear: '[Yıl]',
+        latestName: '[Proje adı]',
+        latestOpen: 'aç',
         sky1: 'İzmir merkezli bir ',
         sky2: 'mimarlık',
         sky3: ' ofisi',
@@ -147,6 +150,8 @@ const c =
         latestNote: 'Newest on the left',
         latestPh: '[Project image]',
         latestYear: '[Year]',
+        latestName: '[Project name]',
+        latestOpen: 'open',
         sky1: 'An ',
         sky2: 'architecture',
         sky3: ' studio based in İzmir',
@@ -191,12 +196,16 @@ const c =
     <p class="intro-k">{c.officeH}</p>
     <div>
       <p class="intro-t">{c.intro}</p>
-      <a class="arrow-link" href={officeUrl}>{c.about}</a>
+      <p class="intro-links">
+        {sectors.map((x) => <a class="arrow-link" href={sectorUrl(x, lang)}>{x.title[lang]}</a>)}
+        <a class="arrow-link" href={preInvestUrl(lang)}>{preInvest.title[lang]}</a>
+        <a class="arrow-link" href={officeUrl}>{c.about}</a>
+      </p>
     </div>
   </section>
 
   <!-- Son projeler: en yeni solda -->
-  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} placeholder={c.latestPh} yearPlaceholder={c.latestYear} />
+  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} placeholder={c.latestPh} yearPlaceholder={c.latestYear} namePlaceholder={c.latestName} open={c.latestOpen} />
 
   <!-- +12,80 · Derinlemesine: pencereler -->
   <section class="wrap section floor" aria-labelledby="h-deep">
@@ -410,6 +419,12 @@ const c =
     font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin: 0;
   }
   .intro-t {
     max-width: 44em;

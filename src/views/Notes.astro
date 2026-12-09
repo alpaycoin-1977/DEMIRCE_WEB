@@ -12,21 +12,28 @@ const posts = (await getCollection('journal', (e) => e.id.startsWith(`${lang}/`)
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+const tagCount = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], lang)).map(([t]) => t);
 const c = lang === 'tr' ? { title: 'Notlar', lead: 'Ödüller, yarışmalar, şantiyeler, sergiler ve mimarlık üzerine.' } : { title: 'Notes', lead: 'Awards, competitions, sites, exhibitions and thoughts on architecture.' };
 ---
 
 <Book lang={lang} title={c.title} description={c.lead} alternates={{ tr: '/gunluk/', en: '/en/journal/' }}>
-  <PageHead n="03" label={c.title} note={`${years.at(-1)} — ${years[0]}`} title={c.title} lead={c.lead} seed="notlar" hair={0.3} />
-  <div class="wrap">
+  <PageHead n="04" label={c.title} note={`${years.at(-1)} — ${years[0]}`} title={c.title} lead={c.lead} seed="notlar" hair={0.3} />
+  <div class="wrap" data-filter-root>
+    <div class="chips" role="group" aria-label={lang === 'tr' ? 'Konuya göre süz' : 'Filter by topic'}>
+      <button type="button" data-chip="" aria-pressed="true">{lang === 'tr' ? 'Tümü' : 'All'}</button>
+      {tags.map((t) => <button type="button" data-chip={t} aria-pressed="false">{t}</button>)}
+    </div>
     {
       years.map((y) => (
-        <section class="year">
+        <section class="year" data-group>
           <h2 class="yr">{y}</h2>
           <ul>
             {posts
               .filter((p) => p.data.date.getFullYear() === y)
               .map((p) => (
-                <li>
+                <li data-item data-tags={p.data.tags.join('|')}>
                   <a href={postUrl(p.id.split('/')[1], lang)}>
                     <span class="t">{p.data.title}</span>
                     <span class="d">{p.data.description}</span>
@@ -42,6 +49,12 @@ const c = lang === 'tr' ? { title: 'Notlar', lead: 'Ödüller, yarışmalar, şa
     }
   </div>
 </Book>
+
+
+<script>
+  import { initFilters } from '~/scripts/filter';
+  initFilters();
+</script>
 
 <style>
   .yr {

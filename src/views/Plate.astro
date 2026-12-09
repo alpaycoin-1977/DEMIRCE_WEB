@@ -27,8 +27,8 @@ const place = [p.district?.[lang], p.city?.[lang]].filter(Boolean).join(', ');
 const coords = p.coords ? formatCoords(p.coords[0], p.coords[1], lang) : undefined;
 const L =
   lang === 'tr'
-    ? { index: 'Dizin', back: 'Dizine dön', next: 'Sonraki', place: 'Yer', year: 'Yıl', client: 'İşveren', award: 'Ödül', status: 'Durum', scope: 'Kapsam' }
-    : { index: 'Index', back: 'Back to index', next: 'Next', place: 'Place', year: 'Year', client: 'Client', award: 'Award', status: 'Status', scope: 'Scope' };
+    ? { index: 'Dizin', back: 'Dizine dön', next: 'Sonraki', place: 'Yer', year: 'Yıl', client: 'İşveren', award: 'Ödül', status: 'Durum', area: 'İnşaat alanı', team: 'Proje ekibi', scope: 'Kapsam' }
+    : { index: 'Index', back: 'Back to index', next: 'Next', place: 'Place', year: 'Year', client: 'Client', award: 'Award', status: 'Status', area: 'Built area', team: 'Project team', scope: 'Scope' };
 const ld = {
   '@type': 'CreativeWork',
   name: p.title[lang],
@@ -52,6 +52,8 @@ const facts: [string, string][] = [
   ...(p.client ? ([[L.client, p.client]] as [string, string][]) : []),
   ...(p.award ? ([[L.award, p.award[lang]]] as [string, string][]) : []),
   ...(p.status ? ([[L.status, p.status[lang]]] as [string, string][]) : []),
+  ...(p.area ? ([[L.area, `${p.area.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB')} m²`]] as [string, string][]) : []),
+  ...(p.team?.length ? ([[L.team, p.team.join(', ')]] as [string, string][]) : []),
   [L.scope, p.scope[lang].join(', ')],
 ];
 ---

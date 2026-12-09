@@ -7,19 +7,22 @@ import { approach } from '~/data/approach';
 import { SITE } from '~/data/site';
 import { timeline } from '~/data/timeline';
 import { services } from '~/data/services';
-import { getProject } from '~/data/projects';
+import { getProject, projects } from '~/data/projects';
+import { archive } from '~/data/archive';
 import { projectCover } from '~/lib/images';
-import { projectUrl, postUrl, type Lang } from '~/i18n/ui';
+import { u, projectUrl, postUrl, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 /* Kurucular — eski sitedeki yazılardan derlendi; unvanları yayından önce doğrulayın. */
-const people = [
+const people: { name: string; role: Record<Lang, string>; bio?: Record<Lang, string> }[] = [
   { name: 'Alpay Demirci', role: { tr: 'Mimar, kurucu ortak', en: 'Architect, co-founder' } },
   { name: 'Burçin Demirci', role: { tr: 'Kurucu ortak', en: 'Co-founder' } },
 ];
+/* Ekip — ad ve unvan ekleyin: { name: '…', role: { tr: 'Mimar', en: 'Architect' } } */
+const team: { name: string; role: Record<Lang, string> }[] = [];
 const c =
   lang === 'tr'
     ? {
@@ -35,7 +38,7 @@ const c =
         eg: 'Örnek',
         people: 'Kurucular',
         record: 'Kayıt',
-        recordNote: 'Ödüller, yayınlar, sergiler',
+        recordNote: 'Ödüller · Yarışmalar · Sergiler · Yayınlar',
         with: 'Birlikte çalıştıklarımızdan',
         partners: 'Fenix A.Ş., BYY İnşaat, Ekin Koleji, Ofis Vesaire, Oksijen360',
         join: 'Ekibe katılmak isteyen mimar, iç mimar ve peyzaj mimarlarının portfolyolarını',
@@ -54,23 +57,46 @@ const c =
         eg: 'See',
         people: 'Founders',
         record: 'Record',
-        recordNote: 'Awards, publications, exhibitions',
+        recordNote: 'Awards · Competitions · Exhibitions · Publications',
         with: 'Some of the people we have worked with',
         partners: 'Fenix A.Ş., BYY İnşaat, Ekin College, Ofis Vesaire, Oksijen360',
         join: 'Architects, interior designers and landscape architects who would like to join us are welcome to send a portfolio to',
         joinEnd: '.',
       };
-const press: { year: number; title: Record<Lang, string>; href?: { project?: string; post?: string } }[] = [
+const press: { year: number; kind?: 'exhibition'; title: Record<Lang, string>; href?: { project?: string; post?: string } }[] = [
   { year: 2014, title: { tr: 'Mimarizm — Evzen, ayın projesi', en: 'Mimarizm — Evzen, project of the month' }, href: { post: 'mimarizm-evzen' } },
-  { year: 2014, title: { tr: 'İzmir SMD 10. Yıl Sergisi, İzmir Ticaret Odası', en: 'İzmir SMD 10th Anniversary Exhibition, İzmir Chamber of Commerce' }, href: { post: 'izmir-smd-10-yil-sergisi' } },
+  { year: 2014, kind: 'exhibition', title: { tr: 'İzmir SMD 10. Yıl Sergisi, İzmir Ticaret Odası', en: 'İzmir SMD 10th Anniversary Exhibition, İzmir Chamber of Commerce' }, href: { post: 'izmir-smd-10-yil-sergisi' } },
   { year: 2013, title: { tr: 'Hürriyet — “Simgesel yapılarla farkını ortaya koy”', en: 'Hürriyet — “Make your mark with iconic buildings”' }, href: { post: 'hurriyet-roportaj-simgesel-yapilar' } },
 ];
-const record = [...timeline.filter((m) => m.kind !== 'build' && m.year !== SITE.founded), ...press].sort((x, y) => y.year - x.year);
+type Rec = { year: number; title: Record<Lang, string>; href?: { project?: string; post?: string } };
+const byYear = (x: Rec, y: Rec) => y.year - x.year;
+const comps = projects.filter((x) => x.award && x.categories.includes('competition'));
+const records: { key: string; name: Record<Lang, string>; items: Rec[] }[] = [
+  { key: 'awards', name: { tr: 'Ödüller', en: 'Awards' }, items: timeline.filter((m) => m.kind === 'award').sort(byYear) },
+  {
+    key: 'competitions',
+    name: { tr: 'Yarışmalar', en: 'Competitions' },
+    items: [
+      ...comps.map((x) => ({ year: x.year ?? 0, title: { tr: `${x.title.tr} — ${x.award!.tr}`, en: `${x.title.en} — ${x.award!.en}` }, href: { project: x.slug } })),
+      ...archive.filter((x) => x.category === 'competition').map((x) => ({ year: x.year, title: x.name, href: x.post ? { post: x.post } : undefined })),
+    ].sort(byYear),
+  },
+  {
+    key: 'exhibitions',
+    name: { tr: 'Sergiler ve etkinlikler', en: 'Exhibitions and events' },
+    items: [...timeline.filter((m) => m.kind === 'event'), ...press.filter((x) => x.kind === 'exhibition')].sort(byYear),
+  },
+  {
+    key: 'publications',
+    name: { tr: 'Yayınlar ve söyleşiler', en: 'Publications and talks' },
+    items: [...timeline.filter((m) => m.kind === 'press'), ...press.filter((x) => x.kind !== 'exhibition')].sort(byYear),
+  },
+];
 const img = projectCover('ilayda-avantgarde');
 ---
 
 <Book lang={lang} title={c.title} description={c.p1} alternates={{ tr: '/ofis/', en: '/en/studio/' }}>
-  <PageHead n="02" label={c.title} note={`${SITE.founded} —`} title={c.title} lead={c.p1} seed="ofis-alsancak" hair={0.74} />
+  <PageHead n="03" label={c.title} note={`${SITE.founded} —`} title={c.title} lead={c.p1} seed="ofis-alsancak" hair={0.74} />
   <section class="wrap about">
     <div class="cols">
       <p>{c.p2}</p>
@@ -137,33 +163,58 @@ const img = projectCover('ilayda-avantgarde');
         people.map((p) => (
           <li>
             <span class="pn">{p.name}</span>
-            <span class="small muted">{p.role[lang]}</span>
+            <span class="mono muted">{p.role[lang]}</span>
+            {p.bio && <p class="pbio">{p.bio[lang]}</p>}
           </li>
         ))
       }
     </ul>
+    {
+      team.length > 0 && (
+        <ul class="team">
+          {team.map((t) => (
+            <li>
+              <span>{t.name}</span>
+              <span class="mono muted">{t.role[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </section>
 
   <section class="wrap section" aria-labelledby="h-r">
     <h2 id="h-r" class="kicker"><b>{c.record}</b><span>{c.recordNote}</span></h2>
-    <ul class="record">
+    <div class="recs">
       {
-        record.map((m) => {
-          const href = m.href?.project ? projectUrl(m.href.project, lang) : m.href?.post ? postUrl(m.href.post, lang) : undefined;
-          return (
-            <li>
-              <span class="mono muted">{m.year}</span>
-              {href ? <a href={href}>{m.title[lang]}</a> : <span>{m.title[lang]}</span>}
-            </li>
-          );
-        })
+        records.map((r) => (
+          <section aria-labelledby={`rec-${r.key}`}>
+            <h3 id={`rec-${r.key}`}>{r.name[lang]}</h3>
+            <ul class="record">
+              {r.items.map((m) => {
+                const href = m.href?.project ? projectUrl(m.href.project, lang) : m.href?.post ? postUrl(m.href.post, lang) : undefined;
+                return (
+                  <li>
+                    <span class="mono muted">{m.year || '—'}</span>
+                    {href ? <a href={href}>{m.title[lang]}</a> : <span>{m.title[lang]}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
       }
-    </ul>
+    </div>
     <p class="small muted with">{c.with}: {c.partners}</p>
   </section>
 
   <section class="wrap">
     <p class="join">{c.join} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>{c.joinEnd}</p>
+    <p class="more">
+      <a class="arrow-link" href={u(lang === 'tr' ? '/kariyer/' : '/en/careers/')}>{lang === 'tr' ? 'Kariyer' : 'Careers'}</a>
+      <a class="arrow-link" href={u(lang === 'tr' ? '/yaklasim/' : '/en/approach/')}>{lang === 'tr' ? 'Yaklaşım' : 'Approach'}</a>
+      <a class="arrow-link" href={u(lang === 'tr' ? '/uzmanlik/' : '/en/expertise/')}>{lang === 'tr' ? 'Uzmanlık' : 'Expertise'}</a>
+    </p>
   </section>
 </Book>
 
@@ -290,6 +341,46 @@ const img = projectCover('ilayda-avantgarde');
     font-size: var(--t-xl);
     line-height: 0.95;
     text-transform: uppercase;
+  }
+  .recs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(36px, 4vw, 64px) clamp(24px, 4vw, 72px);
+  }
+  .recs h3 {
+    font-size: var(--t-l);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .pbio {
+    margin: 8px 0 0;
+    max-width: 36em;
+    color: var(--ink-2);
+  }
+  .team {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    columns: 3 220px;
+    column-gap: 32px;
+  }
+  .team li {
+    display: grid;
+    gap: 2px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule-2);
+    break-inside: avoid;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin: 28px 0 0;
+  }
+  @media (max-width: 760px) {
+    .recs {
+      grid-template-columns: 1fr;
+    }
   }
   .record {
     list-style: none;
