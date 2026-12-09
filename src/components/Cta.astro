@@ -1,0 +1,21 @@
+---
+/** Sayfa sonu çağrısı — sitedeki tek ana aksiyon: ön görüşme talebi */
+import { meetingUrl, type Lang } from '~/i18n/ui';
+interface Props {
+  lang: Lang;
+  /** Çağrı cümlesi; verilmezse varsayılan kullanılır */
+  line?: string;
+}
+const { lang, line } = Astro.props;
+const c =
+  lang === 'tr'
+    ? { line: 'Bir sonraki soruyu birlikte soralım.', go: 'Ön görüşme isteyin', call: 'Ara' }
+    : { line: 'Let’s ask the next question together.', go: 'Request a first meeting', call: 'Call' };
+---
+
+<aside class="wrap">
+  <div class="cta">
+    <p class="cta-q">{line ?? c.line}</p>
+    <div class="cta-links"><a class="btn" href={meetingUrl(lang)}>{c.go} <span aria-hidden="true">↗</span></a></div>
+  </div>
+</aside>

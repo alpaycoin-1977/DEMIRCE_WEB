@@ -20,5 +20,8 @@ export const PREVIEW = import.meta.env.DEMIRCE_PREVIEW === true;
 export const projectUrl = (slug: string, lang: Lang) => u(lang === 'tr' ? `/projeler/${slug}/` : `/en/projects/${slug}/`);
 export const postUrl = (slug: string, lang: Lang) => u(lang === 'tr' ? `/gunluk/${slug}/` : `/en/journal/${slug}/`);
 
+/** Sitedeki tek ana aksiyon: ön görüşme talebi (İletişim sayfasındaki form) */
+export const meetingUrl = (lang: Lang) => u(lang === 'tr' ? '/iletisim/#gorusme' : '/en/contact/#gorusme');
+
 export const formatDate = (d: Date, lang: Lang) =>
   d.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });

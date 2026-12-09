@@ -7,7 +7,7 @@ export const GET: APIRoute = () =>
     JSON.stringify({
       name: SITE.name,
       short_name: SITE.shortName,
-      description: 'Mimarlık, iç mimarlık ve peyzaj — İzmir, 1999’dan beri',
+      description: 'Mimarlık ve iç mimarlık — İzmir',
       lang: 'tr',
       start_url: u('/'),
       scope: u('/'),

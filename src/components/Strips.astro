@@ -16,20 +16,20 @@ interface Props {
   note: string;
   items: StripItem[];
   slots: number;
-  placeholder: string;
-  yearPlaceholder: string;
-  namePlaceholder: string;
   open: string;
 }
-const { lang, id, title, note, items, slots, placeholder, yearPlaceholder, namePlaceholder, open } = Astro.props;
+const { lang, id, title, note, items, slots, open } = Astro.props;
 /** Geniş panel, dar şeridin kaç katı (tasarımdaki 413 / 120) */
 const WIDE = 3.44;
-const empty = Math.max(0, slots - items.length);
-const capW = `${((WIDE / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
-const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePlaceholder);
+/* Boş yuva gösterilmez; şerit, tasarımdaki oranını korumak için
+   toplam yuva sayısına (slots) göre genişler */
+const used = Math.min(items.length, slots);
+const rowW = `${(((WIDE + used - 1) / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
+const capW = `${((WIDE / (WIDE + used - 1)) * 100).toFixed(2)}%`;
+const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
 ---
 
-<section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE};--cap:${capW}`}>
+<section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE};--cap:${capW};--row:${rowW};--ratio:${((WIDE + used - 1) * 120) / 731}`}>
   <header class="st-head">
     <h2 id={id}>{title}</h2>
     <span aria-hidden="true">← {note}</span>
@@ -43,18 +43,11 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePla
             aria-expanded={i === 0 ? 'true' : 'false'}
             aria-label={`${it.title ?? `${title} ${i + 1}`} — ${open}`}
             data-name={label(it)}
-            data-year={it.year ?? yearPlaceholder}
+            data-year={it.year ?? ''}
             data-href={it.slug ? projectUrl(it.slug, lang) : undefined}
           >
             <Image src={it.image} alt="" width={it.image.width} loading="lazy" />
           </button>
-        </li>
-      ))
-    }
-    {
-      Array.from({ length: empty }, () => (
-        <li class="st st-ph" aria-hidden="true">
-          <span>{placeholder}</span>
         </li>
       ))
     }
@@ -63,7 +56,7 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePla
     items[0] && (
       <p class="st-cap" aria-live="polite">
         <span data-cap-name set:html={label(items[0])} />
-        <span data-cap-year>{items[0].year ?? yearPlaceholder}</span>
+        <span data-cap-year>{items[0].year ?? ''}</span>
       </p>
     )
   }
@@ -128,7 +121,74 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePla
     padding: 0;
     display: flex;
     gap: 1px;
-    aspect-ratio: 1728 / 731;
+    width: var(--row);
+    aspect-ratio: var(--ratio);
+  }
+  .st {
+    flex: 1 1 0;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    transition: flex-grow 0.7s var(--ease);
+  }
+  .st.is-open {
+    flex-grow: var(--wide);
+  }
+  .st button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .st button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  .st :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Asıl görseli henüz gelmemiş (yalnızca dar kesiti olan) öğe: açılınca
+     kesit kendi ölçüsünde kalır, kalan alan kesikli çerçevedir */
+  .st.is-thin.is-open {
+    outline: 1px dashed var(--ink);
+    outline-offset: -1px;
+  }
+  .st.is-thin.is-open :global(img) {
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+  }
+  .st-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .st-head {
+    margin-bottom: clamp(20px, 2.6vw, 44px);
+  }
+  .st-head h2 {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .st-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1px;
+    width: var(--row);
+    aspect-ratio: var(--ratio);
   }
   .st {
     flex: 1 1 0;
@@ -189,7 +249,8 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePla
     text-transform: uppercase;
   }
   .st-cap {
-    width: var(--cap);
+    width: calc(var(--row) * var(--cap) / 100%);
+    min-height: 1.5em;
     margin: clamp(14px, 1.4vw, 26px) 0 0;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -200,6 +261,7 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : namePla
   @media (max-width: 760px) {
     /* Telefonda şerit yana kayar; dokununca açılır */
     .st-row {
+      width: auto;
       aspect-ratio: auto;
       height: 113vw;
       overflow-x: auto;

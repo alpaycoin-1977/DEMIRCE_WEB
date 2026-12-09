@@ -64,12 +64,12 @@ export const projects: Project[] = [
     },
     body: {
       tr: [
-        'İzmir Tınaztepe Üniversitesi Kampüs Yerleşkesi Tasarım Yarışması — Eşdeğer İkinci Ödül. DEMİRCE Norms at Architecture & Ofis Vesaire ortak çalışması.',
+        'İzmir Tınaztepe Üniversitesi Kampüs Yerleşkesi Tasarım Yarışması — Eşdeğer İkinci Ödül. DEMİRCE ve Ofis Vesaire ortak çalışması.',
         'Projenin ana kurgusu tasarlanırken ve yerleşim kararları verilirken üst ölçekte arazinin Buca ilçesi içindeki konumunu ve ulaşım imkânlarını iyileştirmek; alt ölçekte ise alanın mevcut potansiyelini kullanan ve güçlü bir şekilde ortaya koyan, karakteristik topoğrafyasıyla bütünleşen, ulaşım kararlarıyla bölgeyle ilişki kuran bir kampüs anlayışı hedeflendi. Bu bağlamda proje alanı bütüncül bir tasarım anlayışıyla ele alınmış, ulaşım ve topoğrafya verilerinin yorumlanmasıyla odak noktaları tasarlanmıştır.',
         'Alanda yer alan kurumuş dere yatağı tekrar canlandırılmış, mekânların çevresinde örgütlendiği ana yaya promenadı desteklenmiştir. Yaya promenadları projede ana odaklara ulaşım için bir araç olarak değil; günün her saati yaşayacak, eğitim ve sosyal yaşantıyı buluşturacak koridorlar olarak yer bulmuştur.',
       ],
       en: [
-        'İzmir Tınaztepe University Campus Design Competition — Joint Second Prize. A collaboration between DEMİRCE Norms at Architecture & Ofis Vesaire.',
+        'İzmir Tınaztepe University Campus Design Competition — Joint Second Prize. A collaboration between DEMİRCE and Ofis Vesaire.',
         "At the larger scale, the scheme set out to improve the site's position and connections within the Buca district; at the smaller scale, to build a campus that draws on the site's existing potential, merges with its characteristic topography and relates to the surrounding area through its movement strategy. The site was approached holistically, with focal points derived from reading its access and topographic data.",
         'The dry stream bed running through the site is brought back to life, reinforcing the main pedestrian promenade around which the spaces are organised. The promenades are not merely routes between destinations but corridors that stay alive throughout the day, bringing learning and social life together.',
       ],

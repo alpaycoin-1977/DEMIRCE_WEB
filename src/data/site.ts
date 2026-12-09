@@ -6,9 +6,11 @@ export const SITE = {
   name: 'DEMİRCE Mimarlık',
   shortName: 'DEMİRCE',
   legalName: 'DEMİRCE Mimarlık',
-  alternateName: 'DEMIRCE NORMS at Architecture & Interiors',
   url: 'https://www.demirce.com',
+  /** Mimari yolculuğun başladığı yıl — kuruluş yılı DEĞİLDİR, öyle yazılmaz */
   founded: 1999,
+  /** Birlikte çalışılan kurumlar (güven şeridi ve Ofis sayfası) */
+  partners: { tr: ['Fenix A.Ş.', 'BYY İnşaat', 'Ekin Koleji', 'Ofis Vesaire', 'Oksijen360'], en: ['Fenix A.Ş.', 'BYY İnşaat', 'Ekin College', 'Ofis Vesaire', 'Oksijen360'] },
   email: 'info@demirce.com',
   phone: '+90 850 441 46 69',
   phoneHref: 'tel:+908504414669',

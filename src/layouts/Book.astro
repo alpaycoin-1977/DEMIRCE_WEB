@@ -10,7 +10,7 @@ import { SITE } from '~/data/site';
 import { approach } from '~/data/approach';
 import { projectCover } from '~/lib/images';
 import { formatCoords, brandSafe } from '~/lib/text';
-import { u, logical, postUrl, formatDate, PREVIEW, type Lang } from '~/i18n/ui';
+import { u, logical, postUrl, formatDate, meetingUrl, PREVIEW, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -34,9 +34,9 @@ const T = {
     office: 'Ofis',
     notes: 'Notlar',
     contact: 'İletişim',
-    tagline: 'Mimarlık · İç mimarlık — İzmir, 1999’dan beri',
+    tagline: 'Mimarlık · İç mimarlık — İzmir',
     short: 'Mimarlık · İç mimarlık',
-    desc: "DEMİRCE, 1999'dan bu yana İzmir'de çalışan bir mimarlık ofisi. Bir otel odasının detayından bir kentsel dönüşüm adasına kadar mimari, iç mekân ve peyzaj.",
+    desc: "DEMİRCE, İzmir merkezli bir mimarlık ofisi. Otel, konut ve karma kullanım; bir otel odasının detayından bir kentsel dönüşüm adasına kadar mimari ve iç mekân.",
     skip: 'İçeriğe geç',
     menu: 'Menü',
     close: 'Kapat',
@@ -55,9 +55,9 @@ const T = {
     office: 'Studio',
     notes: 'Notes',
     contact: 'Contact',
-    tagline: 'Architecture · Interiors — İzmir, since 1999',
+    tagline: 'Architecture · Interiors — İzmir',
     short: 'Architecture · Interiors',
-    desc: 'DEMİRCE is an architecture studio working from İzmir since 1999 — from the detail of a hotel room to an urban regeneration block: architecture, interiors and landscape.',
+    desc: 'DEMİRCE is an architecture studio based in İzmir. Hospitality, housing and mixed use — architecture and interiors from the detail of a hotel room to an urban regeneration block.',
     skip: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
@@ -94,7 +94,6 @@ const org = {
   url: SITE.url,
   email: SITE.email,
   telephone: SITE.phone,
-  foundingDate: String(SITE.founded),
   address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressCountry: SITE.address.country },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lon },
   sameAs: Object.values(SITE.social),
@@ -176,6 +175,12 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
 
     <main id="icerik" tabindex="-1"><slot /></main>
 
+    <!-- Telefonda sabit alt çubuk: ara / ön görüşme -->
+    <nav class="mbar" aria-label={lang === 'tr' ? 'Hızlı iletişim' : 'Quick contact'}>
+      <a href={SITE.phoneHref}>{lang === 'tr' ? 'Ara' : 'Call'}</a>
+      <a href={meetingUrl(lang)} class="mbar-main">{lang === 'tr' ? 'Ön görüşme isteyin' : 'Request a meeting'}</a>
+    </nav>
+
     <!-- Zemin: cephe toprağa basar; ağaçlar ve insanlar ölçek verir -->
     <div class="ground" aria-hidden="true">
       <div class="wrap gr">
@@ -239,7 +244,7 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
         </section>
       </div>
       <div class="wrap foot-bar mono">
-        <span>© {SITE.founded}–{year} DEMİRCE MİMARLIK</span>
+        <span>© {year} DEMİRCE</span>
         <a href={u(lang === 'tr' ? '/yaklasim/' : '/en/approach/')}>{T.approachPage}</a>
         <a href={u(lang === 'tr' ? '/kariyer/' : '/en/careers/')}>{T.careers}</a>
         <a href={u(lang === 'tr' ? '/kvkk/' : '/en/privacy/')}>{T.privacy}</a>
@@ -438,6 +443,40 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
         overflow: hidden;
       }
 
+      .mbar {
+        display: none;
+      }
+      @media (max-width: 760px) {
+        .mbar {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 40;
+          display: grid;
+          grid-template-columns: 0.382fr 0.618fr;
+          padding-bottom: env(safe-area-inset-bottom);
+          background: var(--paper);
+          border-top: 1px solid var(--ink);
+        }
+        .mbar a {
+          display: grid;
+          place-items: center;
+          min-height: 52px;
+          font-size: var(--t-s);
+          font-weight: 560;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-decoration: none;
+        }
+        .mbar-main {
+          background: var(--ink);
+          color: var(--paper);
+        }
+        .site-foot {
+          padding-bottom: calc(52px + env(safe-area-inset-bottom));
+        }
+      }
       .ground {
         margin-top: clamp(64px, 8vw, 120px);
         overflow: hidden;
@@ -640,8 +679,8 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       .social a {
         display: grid;
         place-items: center;
-        width: 38px;
-        height: 38px;
+        width: 44px;
+        height: 44px;
         border: 1px solid var(--rule-2);
         border-radius: 50%;
         text-decoration: none;
@@ -667,6 +706,9 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       }
       .foot-bar a {
         text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
       }
       .foot-bar a:hover {
         color: var(--ink);

@@ -2,6 +2,7 @@
 /** LEVHA — derinlemesine incelenmeyen çalışmalar için sade sayfa */
 import { Image } from 'astro:assets';
 import Book from '~/layouts/Book.astro';
+import Cta from '~/components/Cta.astro';
 import Facade from '~/components/Facade.astro';
 import { PHI } from '~/lib/geometry';
 import Name from '~/components/Name.astro';
@@ -124,6 +125,7 @@ const facts: [string, string][] = [
       </a>
     </nav>
   </article>
+  <Cta lang={lang} line={lang === 'tr' ? 'Benzer bir proje mi planlıyorsunuz?' : 'Planning a similar project?'} />
 </Book>
 
 <style>

@@ -40,7 +40,6 @@ const c =
         record: 'Kayıt',
         recordNote: 'Ödüller · Yarışmalar · Sergiler · Yayınlar',
         with: 'Birlikte çalıştıklarımızdan',
-        partners: 'Fenix A.Ş., BYY İnşaat, Ekin Koleji, Ofis Vesaire, Oksijen360',
         join: 'Ekibe katılmak isteyen mimar, iç mimar ve peyzaj mimarlarının portfolyolarını',
         joinEnd: 'adresine bekliyoruz.',
       }
@@ -59,7 +58,6 @@ const c =
         record: 'Record',
         recordNote: 'Awards · Competitions · Exhibitions · Publications',
         with: 'Some of the people we have worked with',
-        partners: 'Fenix A.Ş., BYY İnşaat, Ekin College, Ofis Vesaire, Oksijen360',
         join: 'Architects, interior designers and landscape architects who would like to join us are welcome to send a portfolio to',
         joinEnd: '.',
       };
@@ -205,7 +203,7 @@ const img = projectCover('ilayda-avantgarde');
         ))
       }
     </div>
-    <p class="small muted with">{c.with}: {c.partners}</p>
+    <p class="small muted with">{c.with}: {SITE.partners[lang].join(', ')}</p>
   </section>
 
   <section class="wrap">

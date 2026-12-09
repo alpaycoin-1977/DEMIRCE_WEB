@@ -10,13 +10,35 @@ interface Props {
 }
 const { lang } = Astro.props;
 const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
+/* SSS — cevaplar taslaktır; yayından önce doğrulayın */
+const faq: { q: string; a: string }[] =
+  lang === 'tr'
+    ? [
+        { q: 'İlk görüşme nasıl geçer?', a: 'Arsanızı, programınızı ve hedefinizi dinleriz. Ardından işin kapsamını birlikte netleştirir, size projeye özel bir teklif hazırlarız.' },
+        { q: 'Size hangi aşamada gelmeliyiz?', a: 'Ne kadar erken, o kadar iyi: arsa alınmadan ya da program kesinleşmeden önce. Doğru soru, karar verilmeden önce sorulur.' },
+        { q: 'Ücretlendirme nasıl yapılıyor?', a: 'Teklif usulü çalışırız. Ücret; projenin ölçeğine, kapsamına ve hizmet aşamalarına göre belirlenir.' },
+        { q: 'Proje ne kadar sürer?', a: 'Ölçeğe ve kapsama göre değişir. Takvimi, teklifle birlikte aşama aşama veririz.' },
+        { q: 'Hangi tür projeleri üstleniyorsunuz?', a: 'Odağımız otel, büyük ölçekli konut ve karma kullanım. İç mekân, eğitim yapıları ve yarışma projeleri de çalışıyoruz.' },
+        { q: 'Mimari ile iç mimariyi birlikte mi yürütüyorsunuz?', a: 'Evet. Mimari ve iç mekânı tek bir konsept altında tasarlarız; yalnızca birini de üstlenebiliriz.' },
+        { q: 'İzmir dışında çalışıyor musunuz?', a: 'Evet. İstanbul, Antalya, Mersin, Denizli ve Aydın’da, yurt dışında Kazakistan’da işlerimiz var.' },
+      ]
+    : [
+        { q: 'What happens in the first meeting?', a: 'We listen to your site, your brief and your goal. Then we define the scope together and prepare a proposal specific to the project.' },
+        { q: 'At what stage should we come to you?', a: 'The earlier the better: before a plot is bought or the brief is fixed. The right question is asked before the decision is made.' },
+        { q: 'How are fees set?', a: 'By proposal. The fee depends on the scale, scope and service stages of the project.' },
+        { q: 'How long does a project take?', a: 'It depends on scale and scope. We give the schedule stage by stage with the proposal.' },
+        { q: 'What kinds of projects do you take on?', a: 'Our focus is hospitality, large-scale housing and mixed use. We also work on interiors, education buildings and competitions.' },
+        { q: 'Do you handle architecture and interiors together?', a: 'Yes. We design architecture and interiors under one concept; we can also take on only one of them.' },
+        { q: 'Do you work outside İzmir?', a: 'Yes. We have work in Istanbul, Antalya, Mersin, Denizli and Aydın, and abroad in Kazakhstan.' },
+      ];
+const faqLd = { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const c =
   lang === 'tr'
-    ? { line: 'Bir sonraki soruyu birlikte soralım.', title: 'İletişim', write: 'Bize yazın', name: 'Ad soyad', email: 'E-posta', msg: 'Mesaj', consent: 'Kişisel verilerimin talebimi yanıtlamak amacıyla işlenmesine ilişkin', link: 'aydınlatma metnini', end: 'okudum.', send: 'Gönder', ok: 'Teşekkürler, mesajınız bize ulaştı.', fb: 'Sunucuya ulaşılamadı; e-posta uygulamanızda bir taslak açılıyor.', dir: 'Yol tarifi' }
-    : { line: 'Let’s ask the next question together.', title: 'Contact', write: 'Write to us', name: 'Name', email: 'Email', msg: 'Message', consent: 'I have read the', link: 'privacy notice', end: 'on how my data is processed.', send: 'Send', ok: 'Thank you, your message has reached us.', fb: 'We could not reach the server; opening a draft in your email app.', dir: 'Directions' };
+    ? { line: 'Bir sonraki soruyu birlikte soralım.', title: 'İletişim', write: 'Ön görüşme isteyin', name: 'Ad soyad', email: 'E-posta', msg: 'Mesaj', consent: 'Kişisel verilerimin talebimi yanıtlamak amacıyla işlenmesine ilişkin', link: 'aydınlatma metnini', end: 'okudum.', send: 'Gönder', ok: 'Teşekkürler, mesajınız bize ulaştı.', fb: 'Sunucuya ulaşılamadı; e-posta uygulamanızda bir taslak açılıyor.', dir: 'Yol tarifi' }
+    : { line: 'Let’s ask the next question together.', title: 'Contact', write: 'Request a first meeting', name: 'Name', email: 'Email', msg: 'Message', consent: 'I have read the', link: 'privacy notice', end: 'on how my data is processed.', send: 'Send', ok: 'Thank you, your message has reached us.', fb: 'We could not reach the server; opening a draft in your email app.', dir: 'Directions' };
 ---
 
-<Book lang={lang} title={c.title} alternates={{ tr: '/iletisim/', en: '/en/contact/' }}>
+<Book lang={lang} title={c.title} alternates={{ tr: '/iletisim/', en: '/en/contact/' }} jsonLd={[faqLd]}>
   <PageHead n="05" label={c.title} note={coords} title={c.title} seed="alsancak-kultur-133" hair={0.5}>
     <p class="q line">{c.line}</p>
     <div class="grid">
@@ -33,7 +55,7 @@ const c =
     <p class="sign"><b>DEMİRCE · ALSANCAK</b><span>{coords}</span></p>
   </PageHead>
 
-  <section class="wrap section" aria-labelledby="h-w">
+  <section class="wrap section" id="gorusme" aria-labelledby="h-w">
     <h2 id="h-w" class="kicker"><b>{c.write}</b></h2>
     <form class="form" method="post" action={u(SITE.formEndpoint)} novalidate data-form data-email={SITE.email} data-m={JSON.stringify(c)}>
       <label><span class="label muted">{c.name}</span><input name="name" required maxlength="120" autocomplete="name" /></label>
@@ -46,9 +68,80 @@ const c =
       <div class="full row"><button type="submit">{c.send}</button><span class="small status" role="status" aria-live="polite" data-status></span></div>
     </form>
   </section>
+  <section class="wrap" aria-labelledby="h-faq">
+    <h2 id="h-faq" class="kicker"><b>{lang === 'tr' ? 'Sık sorulanlar' : 'Frequently asked'}</b><span>01 — {String(faq.length).padStart(2, '0')}</span></h2>
+    <div class="faq">
+      {
+        faq.map((f, i) => (
+          <details name="sss">
+            <summary>
+              <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+              <span class="fq">{f.q}</span>
+              <span class="pm" aria-hidden="true" />
+            </summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
 </Book>
 
 <style>
+  .faq {
+    max-width: 60rem;
+  }
+  .faq details {
+    border-bottom: 1px dashed var(--rule-2);
+  }
+  .faq summary {
+    display: grid;
+    grid-template-columns: 40px 1fr 14px;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding-block: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .fq {
+    font-size: var(--t-l);
+    font-weight: 560;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+  .faq p {
+    margin: 0 0 20px 48px;
+    max-width: 44em;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .pm {
+    position: relative;
+    width: 11px;
+    height: 11px;
+  }
+  .pm::before,
+  .pm::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.35s var(--ease);
+  }
+  .pm::after {
+    transform: rotate(90deg);
+  }
+  details[open] .pm::after {
+    transform: rotate(0deg);
+  }
   .line {
     font-size: var(--t-xl);
     line-height: 1.04;

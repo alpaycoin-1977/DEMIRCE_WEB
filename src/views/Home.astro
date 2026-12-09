@@ -10,6 +10,7 @@ import { Image, getImage } from 'astro:assets';
 import Book from '~/layouts/Book.astro';
 import skyline from '~/assets/skyline/skyline.webp';
 import Strips from '~/components/Strips.astro';
+import Cta from '~/components/Cta.astro';
 import { latest, SLOTS } from '~/data/latest';
 import { sectors, sectorUrl, preInvest, preInvestUrl } from '~/data/expertise';
 import Name from '~/components/Name.astro';
@@ -25,7 +26,7 @@ import { projects, getProject, type Category } from '~/data/projects';
 import { SITE } from '~/data/site';
 import { projectCover } from '~/lib/images';
 import { rng, FIB, POSES } from '~/lib/geometry';
-import { u, projectUrl, type Lang } from '~/i18n/ui';
+import { u, projectUrl, meetingUrl, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -115,10 +116,19 @@ const c =
         intro: 'DEMİRCE, 1999’da başlayan mimari yolculuğunu disiplinlerarası ve iş birliğine dayalı bir üretim anlayışıyla sürdürür. Her tasarım problemine araştırmayla başlar; hazır cevaplarla değil, o yere ve o işe özgü fikirlerle ilerler. İç mekândan kentsel tasarıma uzanan her ölçekte işverenin istek ve ihtiyaçlarını gözetir. Mimari proje üretimini Türkiye’nin farklı kentlerinden yurt dışındaki projelere taşımıştır.',
         latest: 'Son projeler',
         latestNote: 'En yeni solda',
-        latestPh: '[Proje görseli]',
-        latestYear: '[Yıl]',
-        latestName: '[Proje adı]',
         latestOpen: 'aç',
+        skySub: 'Otel, konut ve karma kullanım. Doğru soru, doğru zamanda.',
+        meet: 'Ön görüşme isteyin',
+        trustA: 'Ödüller',
+        trustB: 'Birlikte çalıştıklarımız',
+        process: 'Süreç',
+        processNote: 'Nasıl çalışıyoruz',
+        steps: [
+          { t: 'Soru', p: 'Arsayı, programı ve hedefi dinleriz. İmar, güneş, rüzgâr ve manzara okunur; doğru soru kurulur.' },
+          { t: 'Konsept', p: 'Kütle ve program seçenekleri yan yana konur. Tek bir fikir seçilir; mimari ve iç mekân o fikre bağlanır.' },
+          { t: 'Proje', p: 'Konseptten uygulama ve detay projelerine. Tüm disiplinleri mimar olarak koordine ederiz.' },
+          { t: 'Uygulama', p: 'Tasarım şantiyede de takip edilir; detay, kâğıtta bırakılmaz.' },
+        ],
         sky1: 'İzmir merkezli bir ',
         sky2: 'mimarlık',
         sky3: ' ofisi',
@@ -141,17 +151,26 @@ const c =
         scales: 'Ölçekler',
         scalesNote: 'Detaydan kente',
         cuts: 'Kesitler',
-        cutsNote: `${SITE.founded}’dan bu yana`,
+        cutsNote: `${SITE.founded} —`,
         all: 'Tüm çalışmalar',
       }
     : {
         intro: 'DEMİRCE continues the architectural journey it began in 1999 with an interdisciplinary, collaborative way of working. Every design problem starts with research and moves forward with ideas specific to the place and the brief, not ready-made answers. At every scale, from interiors to urban design, it keeps the client’s wishes and needs in view. Its architectural work extends from cities across Türkiye to projects abroad.',
         latest: 'Latest projects',
         latestNote: 'Newest on the left',
-        latestPh: '[Project image]',
-        latestYear: '[Year]',
-        latestName: '[Project name]',
         latestOpen: 'open',
+        skySub: 'Hospitality, housing and mixed use. The right question, at the right time.',
+        meet: 'Request a first meeting',
+        trustA: 'Awards',
+        trustB: 'Worked with',
+        process: 'Process',
+        processNote: 'How we work',
+        steps: [
+          { t: 'Question', p: 'We listen to the site, the brief and the goal. Zoning, sun, wind and view are read; the right question is framed.' },
+          { t: 'Concept', p: 'Massing and brief options are set side by side. One idea is chosen; architecture and interiors follow it.' },
+          { t: 'Design', p: 'From concept to construction and detail drawings. We coordinate every discipline as the architect.' },
+          { t: 'Delivery', p: 'The design is followed on site; a detail is not left on paper.' },
+        ],
         sky1: 'An ',
         sky2: 'architecture',
         sky3: ' studio based in İzmir',
@@ -174,7 +193,7 @@ const c =
         scales: 'Scales',
         scalesNote: 'From detail to city',
         cuts: 'Fragments',
-        cutsNote: `Since ${SITE.founded}`,
+        cutsNote: `${SITE.founded} —`,
         all: 'All works',
       };
 ---
@@ -184,11 +203,21 @@ const c =
   <section class="skyline" aria-labelledby="h-sky">
     <div class="sky-in">
       <h1 id="h-sky" class="sky-q"><span class="sr-only">{SITE.name} — </span><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h1>
+      <div class="sky-sub">
+        <p>{c.skySub}</p>
+        <a class="btn" href={meetingUrl(lang)}>{c.meet} <span aria-hidden="true">↗</span></a>
+      </div>
       <ul class="sky-list">
         {c.skyList.map((x) => <li>- {x}</li>)}
       </ul>
       <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" class="sky-img" />
     </div>
+  </section>
+
+  <!-- Güven şeridi: ödüller ve birlikte çalışılanlar -->
+  <section class="wrap trust" aria-label={c.trustA}>
+    <p><span class="mono muted">{c.trustA}</span>{awards.map((a) => <span>{a.year} {a.title[lang]}</span>)}</p>
+    <p><span class="mono muted">{c.trustB}</span>{SITE.partners[lang].map((x) => <span>{x}</span>)}</p>
   </section>
 
   <!-- Tanıtım metni -->
@@ -205,7 +234,7 @@ const c =
   </section>
 
   <!-- Son projeler: en yeni solda -->
-  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} placeholder={c.latestPh} yearPlaceholder={c.latestYear} namePlaceholder={c.latestName} open={c.latestOpen} />
+  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} open={c.latestOpen} />
 
   <!-- +12,80 · Derinlemesine: pencereler -->
   <section class="wrap section floor" aria-labelledby="h-deep">
@@ -232,6 +261,22 @@ const c =
                 <span class="mono muted win-m">{[l.type, l.p.city?.[lang], l.p.year].filter(Boolean).join(' · ')}</span>
               </span>
             </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- +11,20 · Süreç -->
+  <section class="wrap section proc" aria-labelledby="h-proc">
+    <h2 id="h-proc" class="sec-head"><span class="n lv">+11,20</span><b>{c.process}</b><span class="fill"></span><span class="note">{c.processNote}</span></h2>
+    <ol class="steps">
+      {
+        c.steps.map((st, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{st.t}</h3>
+            <p>{st.p}</p>
           </li>
         ))
       }
@@ -320,6 +365,8 @@ const c =
     </div>
     <p class="cuts-more"><a class="arrow-link" href={`${worksUrl}#dizin`}>{c.all}</a></p>
   </section>
+
+  <Cta lang={lang} />
 </Book>
 
 <style>
@@ -362,6 +409,23 @@ const c =
     font-weight: 800;
     margin-inline: 0.12em;
   }
+  .sky-sub {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 28.5%;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: clamp(10px, 1.3vw, 22px);
+    text-align: center;
+  }
+  .sky-sub p {
+    margin: 0;
+    font-size: clamp(0.75rem, 0.95vw, 1.05rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
   .sky-list {
     position: absolute;
     right: 4%;
@@ -386,6 +450,11 @@ const c =
       font-size: 1.55rem;
       line-height: 1.15;
     }
+    .sky-sub {
+      position: relative;
+      top: auto;
+      padding: 14px var(--gutter) 0;
+    }
     .sky-list {
       position: relative;
       right: auto;
@@ -407,6 +476,64 @@ const c =
     }
   }
 
+  /* ---------- Güven şeridi ---------- */
+  .trust {
+    padding-block: 18px;
+    border-bottom: 1px dashed var(--rule-2);
+  }
+  .trust p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    margin: 0;
+    padding-block: 6px;
+    font-size: var(--t-s);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .trust .mono {
+    min-width: 15em;
+  }
+  /* ---------- Süreç ---------- */
+  .proc {
+    padding-bottom: 0;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 40px);
+  }
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ink);
+  }
+  .steps h3 {
+    font-size: var(--t-xl);
+  }
+  .steps p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .trust .mono {
+      min-width: 100%;
+    }
+  }
+  @media (max-width: 520px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
   /* ---------- Tanıtım metni ---------- */
   .intro {
     display: grid;
