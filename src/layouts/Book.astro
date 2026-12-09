@@ -373,9 +373,36 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
       .nav.is-open .grid9 i:nth-child(odd) {
         opacity: 0;
       }
-      @media (max-width: 1100px) {
+      /* Menü açıkken (901–1100 px) yer kalmadığı için gizlenir;
+         telefonda menü düğmeye indiği için yeniden görünür */
+      @media (min-width: 901px) and (max-width: 1100px) {
         .tag {
           display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        .head-bar {
+          gap: 12px;
+        }
+        .tag {
+          padding-left: 12px;
+          font-size: 0.625rem;
+          letter-spacing: 0.08em;
+          /* Çok dar ekranda taşmaz, sonu kısalır */
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          padding-block: 4px;
+        }
+      }
+      @media (max-width: 360px) {
+        .head-bar {
+          gap: 9px;
+        }
+        .tag {
+          padding-left: 9px;
+          font-size: 0.5625rem;
+          letter-spacing: 0.03em;
         }
       }
       @media (max-width: 900px) {
