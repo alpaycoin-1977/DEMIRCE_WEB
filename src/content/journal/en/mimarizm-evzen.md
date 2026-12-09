@@ -3,7 +3,7 @@ title: 'Featured on Mimarizm'
 description: 'Our Evzen project was featured as the January topic on the architecture platform Mimarizm.'
 date: 2014-01-17
 cover: ../../../assets/journal/mimarizm-evzen.webp
-coverAlt: 'Perspective of the Evzen project'
+coverAlt: 'Evzen, İzmir: a house clad in natural stone and timber under a wide eave'
 tags: ['Press']
 ---
 
