@@ -16,10 +16,24 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-/* Kurucular — eski sitedeki yazılardan derlendi; unvanları yayından önce doğrulayın. */
-const people: { name: string; role: Record<Lang, string>; bio?: Record<Lang, string> }[] = [
-  { name: 'Alpay Demirci', role: { tr: 'Mimar, kurucu ortak', en: 'Architect, co-founder' } },
-  { name: 'Burçin Demirci', role: { tr: 'Kurucu ortak', en: 'Co-founder' } },
+/* Kurucu — biyografi Alpay Demirci'nin verdiği bilgilerle yazıldı (Aralık 2026). */
+const people: { name: string; role: Record<Lang, string>; bio?: Record<Lang, string[]> }[] = [
+  {
+    name: 'Alpay Demirci',
+    role: { tr: 'Mimar, kurucu', en: 'Architect, founder' },
+    bio: {
+      tr: [
+        'Alpay Demirci, Dokuz Eylül Üniversitesi Mimarlık Fakültesi Mimarlık Bölümü’nden 2001 yılında mezun oldu. İlk işini 1999’da, henüz öğrenciyken aldı; DEMİRCE’nin mimari yolculuğu o yıl başlar.',
+        'İlk büyük ölçekli projesi İzmir’deki Folkart Life Bornova’dır. Dönüm noktası saydığı iş ise Kuşadası’ndaki İlayda Avantgarde Otel’dir: hocası, merhum Mimar Salih Zeki Pekin’in 1980’lerde tasarladığı bir tatil otelinin dönüşümü.',
+        'Bugün otel, konut ve karma kullanım projelerinde, her işe yeri okuyarak başlayan bir ofisi yönetiyor.',
+      ],
+      en: [
+        'Alpay Demirci graduated from the Department of Architecture, Faculty of Architecture, Dokuz Eylül University in 2001. He took on his first commission in 1999 while still a student; DEMİRCE’s architectural journey begins that year.',
+        'His first large-scale project was Folkart Life Bornova in İzmir. The work he counts as his turning point is the İlayda Avantgarde Hotel in Kuşadası: the transformation of a holiday hotel designed in the 1980s by his teacher, the late architect Salih Zeki Pekin.',
+        'Today he leads an office that designs hotels, housing and mixed-use projects and starts every job by reading the place.',
+      ],
+    },
+  },
 ];
 /* Ekip — ad ve unvan ekleyin: { name: '…', role: { tr: 'Mimar', en: 'Architect' } } */
 const team: { name: string; role: Record<Lang, string> }[] = [];
@@ -27,7 +41,7 @@ const c =
   lang === 'tr'
     ? {
         title: 'Ofis',
-        p1: `DEMİRCE, ${SITE.founded} yılında kurucularının başladığı mimari yolculuğun adıdır.`,
+        p1: `DEMİRCE, Alpay Demirci’nin ${SITE.founded} yılında başladığı mimari yolculuğun adıdır.`,
         p2: 'Projeleri — mimari, iç mimari, peyzaj düzenlemesi — mekânı tanımlayan adımlar olarak görür ve tek bir konsept altında şekillendirir. Tasarım işlevsel, estetik ve yenilikçi olmalı; kullanıcıların yaşamlarıyla bütünleşmeli ve çevreye değer katmalıdır.',
         p3: 'DEMİRCE, dünya kaynaklarına saygılı bir şekilde mekânlar üretme sorumluluğunu üstlenmiştir. Mimariyi, düşünsel boyutlarına teorik referanslarla, üretilebilirlik açısından ise pratik olarak işletilmesi gereken bir organizma olarak görür. DEMİRCE, doğru soruları doğru zamanda sormayı amaçlayan bir vizyondur ve bulduğu cevaplar doğru mekânlara ışık tutar.',
         quote: '“DEMİRCE, sadece bir ofis adı değil, bizim için bir yaşama biçimi.”',
@@ -36,7 +50,7 @@ const c =
         areas: 'Çalışma alanları',
         areasNote: 'Mimari, iç mekân ve peyzaj tek bir düşünce altında',
         eg: 'Örnek',
-        people: 'Kurucular',
+        people: 'Kurucu',
         record: 'Kayıt',
         recordNote: 'Ödüller · Yarışmalar · Sergiler · Yayınlar',
         with: 'Birlikte çalıştıklarımızdan',
@@ -45,7 +59,7 @@ const c =
       }
     : {
         title: 'Studio',
-        p1: `DEMİRCE is the name of the architectural journey its founders began in ${SITE.founded}.`,
+        p1: `DEMİRCE is the name of the architectural journey Alpay Demirci began in ${SITE.founded}.`,
         p2: 'It treats every project — architecture, interiors, landscape — as steps that define a space, shaped under one concept. Design must be functional, aesthetic and innovative; it should merge with people’s lives and add value to its surroundings.',
         p3: 'DEMİRCE takes responsibility for making spaces that respect the world’s resources. It sees architecture as an organism to be run with theoretical references to its intellectual dimensions and practically in terms of buildability. DEMİRCE is a vision that aims to ask the right questions at the right time — and the answers it finds shed light on the right spaces.',
         quote: '“DEMİRCE is not just the name of an office; for us it is a way of life.”',
@@ -54,7 +68,7 @@ const c =
         areas: 'Areas of work',
         areasNote: 'Architecture, interiors and landscape as one idea',
         eg: 'See',
-        people: 'Founders',
+        people: 'Founder',
         record: 'Record',
         recordNote: 'Awards · Competitions · Exhibitions · Publications',
         with: 'Some of the people we have worked with',
@@ -90,10 +104,19 @@ const records: { key: string; name: Record<Lang, string>; items: Rec[] }[] = [
     items: [...timeline.filter((m) => m.kind === 'press'), ...press.filter((x) => x.kind !== 'exhibition')].sort(byYear),
   },
 ];
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE.url}/#alpay-demirci`,
+  name: 'Alpay Demirci',
+  jobTitle: lang === 'tr' ? 'Mimar' : 'Architect',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: lang === 'tr' ? 'Dokuz Eylül Üniversitesi' : 'Dokuz Eylül University' },
+  worksFor: { '@id': `${SITE.url}/#ofis` },
+  workLocation: { '@type': 'Place', name: 'İzmir' },
+};
 const img = projectCover('ilayda-avantgarde');
 ---
 
-<Book lang={lang} title={c.title} description={c.p1} alternates={{ tr: '/ofis/', en: '/en/studio/' }}>
+<Book lang={lang} title={c.title} description={c.p1} alternates={{ tr: '/ofis/', en: '/en/studio/' }} jsonLd={[person]}>
   <PageHead n="03" label={c.title} note={`${SITE.founded} —`} title={c.title} lead={c.p1} seed="ofis-alsancak" hair={0.74} />
   <section class="wrap about">
     <div class="cols">
@@ -162,7 +185,7 @@ const img = projectCover('ilayda-avantgarde');
           <li>
             <span class="pn">{p.name}</span>
             <span class="mono muted">{p.role[lang]}</span>
-            {p.bio && <p class="pbio">{p.bio[lang]}</p>}
+            {p.bio && p.bio[lang].map((t) => <p class="pbio">{t}</p>)}
           </li>
         ))
       }
@@ -325,7 +348,7 @@ const img = projectCover('ilayda-avantgarde');
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
   .people li {
@@ -351,8 +374,10 @@ const img = projectCover('ilayda-avantgarde');
     border-bottom: 1px solid var(--ink);
   }
   .pbio {
-    margin: 8px 0 0;
-    max-width: 36em;
+    margin: 12px 0 0;
+    max-width: 44em;
+    font-size: var(--t-l);
+    line-height: 1.6;
     color: var(--ink-2);
   }
   .team {

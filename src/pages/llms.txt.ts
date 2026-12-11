@@ -22,6 +22,10 @@ export const GET: APIRoute = () => {
   lines.push('');
   lines.push(`${SITE.shortName} is an architecture office based in İzmir, Türkiye. It designs hotels, housing and mixed-use projects and provides architecture and interior architecture services. Its architectural journey began in ${SITE.founded}.`);
   lines.push('');
+  lines.push('## Kurucu / Founder');
+  lines.push('- Alpay Demirci, mimar. Dokuz Eylül Üniversitesi Mimarlık Fakültesi Mimarlık Bölümü, 2001 mezunu. İlk işini 1999’da öğrenciyken aldı.');
+  lines.push('- Alpay Demirci, architect. Graduated from Dokuz Eylül University, Department of Architecture, in 2001. Took on his first commission in 1999 as a student.');
+  lines.push('');
   lines.push('## İletişim / Contact');
   lines.push(`- Adres: ${SITE.address.street}, ${SITE.address.district}, ${SITE.address.city}, ${SITE.address.countryName.tr}`);
   lines.push(`- Telefon: ${SITE.phone}`);
