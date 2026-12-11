@@ -13,48 +13,93 @@ const c =
   lang === 'tr'
     ? {
         title: 'Yaklaşım',
-        lead: 'Doğru soru, doğru zamanda.',
+        lead: 'Önce yer okunur.',
+        mfK: 'Manifesto',
+        mf: [
+          'Arsa boş bir sayfa değildir. Önce okunur.',
+          'Her yerin bir eğimi, bir güneşi, bir rüzgârı, bir komşusu vardır. Proje bunlarla başlar.',
+          'Aynı bina iki ayrı yere konmaz.',
+          'Metrekare bir sonuçtur, amaç değil.',
+          'Görsel söz verir, mekân o sözü tutar. Tutulamayacak sözü çizmeyiz.',
+          'İnsan ölçüdür. Oran, süsün yerini tutar.',
+          'Az sayıda doğru karar, çok sayıda hamleden iyidir.',
+          'Mimari, iç mekân ve çevre aynı düşüncenin ölçekleridir.',
+          'Yapı bittiğinde o yer, öncesinden daha iyi olmalıdır.',
+        ],
         parts: [
-          { k: 'Soru', p: ['Her iş bir soruyla başlar. Bir okul bir kentin omurgası olabilir mi? Yoğunluk ile konfor bir arada var olabilir mi? Rezidans gerçekte nedir?', 'Soruyu doğru kurmak cevabın yarısıdır. Diğer yarısı zamandır: soru, karar verilmeden önce sorulur.'] },
-          { k: 'Yer', p: ['Topoğrafya, güneş, hâkim rüzgâr, manzara ve komşuluk ilk tasarım girdilerimizdir. Arsa boş bir sayfa değildir; önce okunur.', 'Yapı yerine oturmalı ve bulunduğu yeri iyileştirmelidir.'] },
+          { k: 'Bugün', p: ['Bugün bir yapı, arsası görülmeden tasarlanabiliyor. Aynı plan başka bir kentte, başka bir yamaçta, başka bir iklimde yeniden kullanılıyor.', 'Karar çoğu zaman bir tabloda veriliyor: emsal, satılabilir alan, daire sayısı. Geri kalan her şey o tablonun etrafına giydiriliyor. Sonra bir görsel üretiliyor. Görsel etkileyici oluyor; yapı tamamlandığında aynı etki bulunamıyor.'] },
+          { k: 'İtiraz', p: ['Dört şeye itiraz ediyoruz. Her yere aynı binanın konmasına. Mimarlığın metrekare hesabına indirgenmesine. Görselde güzel duran, içinde yaşanınca karşılığı olmayan mekâna. Ve ölçüsüzlüğe: insanı unutan büyüklüğe, oranı olmayan gösterişe.', 'Hesaba karşı değiliz. Otel de, konut da, karma kullanım da birer yatırımdır ve hesabı tutmak zorundadır. İtirazımız, hesabın tasarımın yerine geçmesinedir.'] },
+          { k: 'Yöntem', p: ['Her işe yeri okuyarak başlarız. Eğim nereye akıyor, güneş hangi saatte nereden geliyor, hâkim rüzgâr hangi yönden esiyor, manzara nerede açılıyor, komşu ne yapıyor, sokak nasıl yaşıyor.', 'Bu okuma bir ön hazırlık değildir; tasarımın ilk kararlarıdır. Kütle eğime göre oturur, cephe güneşe göre açılır ya da kapanır, boşluk rüzgâra göre yer bulur. Program ve fizibilite bu okumanın üzerine kurulur, tersi olmaz.'] },
+          { k: 'Sonuç', p: ['Bu yüzden iki projemiz birbirine benzemez; benzeyen şey yaklaşımdır.', 'Yeri okunmuş bir yapı yerine oturur, yıllar geçtikçe eskimez, kullananına da yatırımcısına da değer bırakır. Ölçütümüz yalındır: yapı tamamlandığında o yer, öncesinden daha iyi olmalı.'] },
+        ],
+        prK: 'İlkeler',
+        principles: [
           { k: 'Oran', p: ['İnsan ölçüdür. Vitruvius’un çemberi ve karesi, bedenin oranlarını mekâna taşır.', 'Fibonacci dizisi doğanın büyüme kuralıdır. Altın oran duvardan pencereye, plandan detaya aynı düzeni kurar. Güzellik bir süs değil, bir orandır.'] },
           { k: 'Yalınlık', p: ['Az sayıda doğru karar. Bir otel odasında tek bir metal profil kimi yerde askı, kimi yerde aydınlatma olur.', 'Eklenecek bir şey kalmadığında değil, çıkarılacak bir şey kalmadığında dururuz.'] },
           { k: 'Bütünlük', p: ['Mimari, iç mekân ve çevre düzeni ayrı işler değil, aynı düşüncenin ölçekleridir. 1:20 detaydan 1:5000 kent adasına tek bir konsept.'] },
           { k: 'Sorumluluk', p: ['Dünya kaynaklarına saygılı mekânlar üretmek bir tercih değil, işin kendisidir. Mimarlık, düşünsel yanıyla kurama, üretilebilirliğiyle pratiğe bağlı bir organizmadır.'] },
         ],
-        quote: '“DEMİRCE, sadece bir ofis adı değil, bizim için bir yaşama biçimi.”',
+        quote: '“Bir yeri okumadan çizilen her çizgi tahmindir. Ben tahmin etmek istemiyorum; yerin ne söylediğini duymak istiyorum.”',
         by: 'Alpay Demirci',
         vit: 'Vitruvius: çember, kare ve insan',
-        cta: 'Bir sonraki soruyu birlikte soralım.',
+        cta: 'Arsanızı birlikte okuyalım.',
         contact: 'İletişim',
         works: 'Çalışmalar',
         office: 'Ofis',
       }
     : {
         title: 'Approach',
-        lead: 'The right question, at the right time.',
+        lead: 'First, the place is read.',
+        mfK: 'Manifesto',
+        mf: [
+          'A site is not a blank page. It is read first.',
+          'Every place has a slope, a sun, a wind and a neighbour. The project starts with them.',
+          'The same building does not go on two different sites.',
+          'Floor area is a result, not a goal.',
+          'An image makes a promise and the space keeps it. We do not draw promises that cannot be kept.',
+          'The human being is the measure. Proportion takes the place of ornament.',
+          'A few right decisions are better than many moves.',
+          'Architecture, interiors and landscape are scales of the same idea.',
+          'When the building is finished, the place should be better than it was.',
+        ],
         parts: [
-          { k: 'Question', p: ['Every project starts with a question. Can a school become the backbone of a city? Can density and comfort coexist? What is a residence, really?', 'Framing the question well is half the answer. The other half is timing: the question is asked before the decision is made.'] },
-          { k: 'Place', p: ['Topography, sun, prevailing wind, view and neighbours are our first design inputs. A site is not a blank page; it is read first.', 'A building should sit in its place and leave that place better.'] },
+          { k: 'Today', p: ['Today a building can be designed without anyone seeing its site. The same plan is used again in another city, on another slope, in another climate.', 'The decision is often made in a spreadsheet: floor area ratio, sellable area, number of units. Everything else is dressed around that table. Then an image is produced. The image impresses; when the building is finished, the same effect is not there.'] },
+          { k: 'Objection', p: ['We object to four things. The same building placed everywhere. Architecture reduced to a floor-area calculation. Space that looks good in an image and gives nothing back when lived in. And the loss of measure: size that forgets people, display without proportion.', 'We are not against the numbers. A hotel, a housing project and a mixed-use scheme are all investments and the numbers have to work. Our objection is to the numbers taking the place of design.'] },
+          { k: 'Method', p: ['We start every project by reading the place. Where the slope runs, where the sun comes from and at what hour, which way the prevailing wind blows, where the view opens, what the neighbour does, how the street lives.', 'This reading is not preparation; it is the first set of design decisions. The mass sits according to the slope, the façade opens or closes according to the sun, the void finds its position according to the wind. Programme and feasibility are built on this reading, not the other way round.'] },
+          { k: 'Result', p: ['That is why no two of our projects look alike; what repeats is the approach.', 'A building whose place has been read sits where it belongs, does not date, and leaves value for the people who use it and for the people who invest in it. Our test is plain: when the building is finished, the place should be better than it was.'] },
+        ],
+        prK: 'Principles',
+        principles: [
           { k: 'Proportion', p: ['The human being is the measure. Vitruvius’s circle and square carry the proportions of the body into space.', 'The Fibonacci sequence is nature’s rule of growth. The golden ratio sets the same order from wall to window, from plan to detail. Beauty is not an ornament. It is a proportion.'] },
           { k: 'Simplicity', p: ['A few right decisions. In a hotel room a single metal profile is a clothes rail here and a light there.', 'We stop not when there is nothing left to add, but when there is nothing left to take away.'] },
           { k: 'Wholeness', p: ['Architecture, interiors and landscape are not separate jobs but scales of the same idea. One concept from a 1:20 detail to a 1:5000 city block.'] },
           { k: 'Responsibility', p: ['Making spaces that respect the world’s resources is not a choice; it is the work itself. Architecture is an organism tied to theory in its thinking and to practice in its buildability.'] },
         ],
-        quote: '“DEMİRCE is not just the name of an office; for us it is a way of life.”',
+        quote: '“Every line drawn without reading the place is a guess. I do not want to guess; I want to hear what the place is saying.”',
         by: 'Alpay Demirci',
         vit: 'Vitruvius: circle, square and figure',
-        cta: 'Let’s ask the next question together.',
+        cta: 'Let’s read your site together.',
         contact: 'Contact',
         works: 'Works',
         office: 'Studio',
       };
 ---
 
-<Book lang={lang} title={c.title} description={`${c.lead} ${c.parts[0].p[1]}`} alternates={{ tr: '/yaklasim/', en: '/en/approach/' }}>
+<Book lang={lang} title={c.title} description={`${c.lead} ${c.mf[1]} ${c.mf[2]}`} alternates={{ tr: '/yaklasim/', en: '/en/approach/' }}>
   <PageHead n="φ" label={c.title} note="1,618" title={c.title} lead={c.lead} seed="yaklasim" />
 
   <div class="wrap">
+    <section class="mf" aria-labelledby="h-mf">
+      <h2 id="h-mf" class="kicker"><b>{c.mfK}</b></h2>
+      <ol class="mf-list">
+        {c.mf.map((line, i) => (
+          <li>
+            <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+            <p>{line}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
     {
       c.parts.map((part, i) => (
         <section class="split" aria-labelledby={`ap-${i}`}>
@@ -65,7 +110,22 @@ const c =
             {part.p.map((p) => (
               <p>{p}</p>
             ))}
-            {i === 2 && <Vitruvius class="ap-vit" label={c.vit} />}
+          </div>
+        </section>
+      ))
+    }
+    <h2 class="kicker pr-k"><b>{c.prK}</b></h2>
+    {
+      c.principles.map((part, i) => (
+        <section class="split" aria-labelledby={`pr-${i}`}>
+          <h3 id={`pr-${i}`} class="split-k">
+            <span class="mono muted">{String.fromCharCode(97 + i)}</span> {part.k}
+          </h3>
+          <div class="split-t">
+            {part.p.map((p) => (
+              <p>{p}</p>
+            ))}
+            {i === 0 && <Vitruvius class="ap-vit" label={c.vit} />}
           </div>
         </section>
       ))
@@ -86,6 +146,35 @@ const c =
 </Book>
 
 <style>
+  .mf {
+    padding-bottom: clamp(36px, 4.5vw, 72px);
+  }
+  .mf-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-list li:last-child {
+    border-bottom: 0;
+  }
+  .mf-list li {
+    display: grid;
+    grid-template-columns: 3.2em 1fr;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rule-2);
+  }
+  .mf-list p {
+    max-width: 34em;
+    margin: 0;
+    font-size: var(--t-xl);
+    font-weight: 560;
+    line-height: 1.22;
+    text-transform: uppercase;
+  }
+  .pr-k {
+    margin-top: clamp(48px, 6vw, 96px);
+  }
   .split-k .mono {
     margin-right: 10px;
   }

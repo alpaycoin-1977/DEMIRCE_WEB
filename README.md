@@ -21,6 +21,7 @@ Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi 
 ## Teknik özellikler
 - **Hız:** Statik HTML; çizimler derlemede SVG olarak üretilir. Tek JavaScript dosyası altbilgideki arazi çizimidir (~6,5 KB, ekrana yaklaşınca çalışır). Görseller derlemede WebP'ye çevrilip `srcset` ile boyutlandırılır; yazı tipleri siteden sunulur.
 - **Akıcı gezinme:** View Transitions ile yumuşak sayfa geçişleri, Speculation Rules ile önceden yüklenen sayfalar.
+- **Yapay zekâ asistanları:** `/llms.txt` sitenin olgusal özetini verir (ofis, iletişim, uzmanlık, projeler); veri dosyalarından üretilir.
 - **SEO:** Sayfa başına başlık/açıklama, canonical, `hreflang`, Open Graph görselleri, JSON-LD (LocalBusiness, Article, CreativeWork, BreadcrumbList), site haritası, RSS, robots.txt, web uygulaması manifesti.
 - **Eski adresler korunur:** Eski WordPress adreslerinin tümü (`/portfolio/...`, `/portfolyo/`, blog yazıları, `/feed/`) yeni adreslere **301** ile yönlendirilir (`public/.htaccess`, `public/_redirects`).
 - **Erişilebilirlik:** Anlamsal HTML, klavyeyle kullanım, “içeriğe geç” bağlantısı, `prefers-reduced-motion` desteği; menü JavaScript kapalıyken de çalışır.
@@ -39,7 +40,7 @@ Site, kesikli çizgili bir ızgaranın üzerine yerleştirilmiş bir pafta gibi 
 | `/uzmanlik/` | `/en/expertise/` | Üç alan (Otel, Konut, Karma kullanım), Yatırım öncesi hizmeti, hizmet listesi |
 | `/uzmanlik/<alan>/` | `/en/expertise/<field>/` | Alan sayfası: iddia, yaklaşım, ne yapıyoruz, o türdeki işler |
 | `/uzmanlik/yatirim-oncesi/` | `/en/expertise/pre-investment/` | Arsa okuması ve program: dört adım, Borncity örneği |
-| `/yaklasim/` | `/en/approach/` | Yaklaşım yazısı: Soru, Yer, Oran, Yalınlık, Bütünlük, Sorumluluk |
+| `/yaklasim/` | `/en/approach/` | Manifesto (9 madde), deneme (Bugün, İtiraz, Yöntem, Sonuç), ilkeler (Oran, Yalınlık, Bütünlük, Sorumluluk) |
 | `/kariyer/` | `/en/careers/` | Açık çağrı |
 | `/gunluk/` | `/en/journal/` | Notlar (eski blogdan 14 yazı) |
 | `/iletisim/` | `/en/contact/` | Adres, telefon, e-posta, form |
@@ -134,6 +135,7 @@ Deponun varsayılan dalına her gönderimde site **https://alpaycoin-1977.github
 
 ## Yayından önce kontrol edilmesi gerekenler
 - [ ] **Yaklaşım metinleri** (`src/data/approach.ts`): beş ilkenin başlıkları ofisin kendi ifadeleri; kısa açıklamaları yeni yazıldı, gözden geçirin.
+- [ ] **Manifesto** (`src/views/Approach.astro`): ana fikir “Önce yer okunur”; maddeler, deneme ve Alpay Demirci imzalı söz taslaktır, onay bekliyor.
 - [ ] **Uzmanlık ve Yaklaşım metinleri** (`src/data/expertise.ts`, `src/views/Approach.astro`, `src/views/Careers.astro`): yeni yazıldı; iddiaları ve adımları gözden geçirin.
 - [ ] **Son projeler** (`src/data/latest.ts`): görseller tasarım ekran görüntüsünden kesildi; asıl görselleri, proje adlarını ve yılları ekleyin.
 - [ ] **Künye** (`src/data/projects.ts`): `area` (m²) ve `team` alanları eklendi; doldurulan projelerde künyede görünür.
