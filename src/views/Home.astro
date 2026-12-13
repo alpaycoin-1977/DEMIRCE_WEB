@@ -134,6 +134,11 @@ const c =
         sky3: ' ofisi',
         skyList: ['Mimarlık', 'İç mimarlık'],
         skyAlt: 'DEMİRCE projelerinden oluşan siyah-beyaz bir kent silueti',
+        fxSkip: 'Geç',
+        fxReplay: 'Tekrar oynat',
+        fxSound: 'Ses',
+        fxOn: 'açık',
+        fxOff: 'kapalı',
         office: 'Ofis',
         deep: 'Derinlemesine',
         deepNote: 'Beş pencere, beş soru',
@@ -176,6 +181,11 @@ const c =
         sky3: ' studio based in İzmir',
         skyList: ['Architecture', 'Interiors'],
         skyAlt: 'A black-and-white city skyline made of DEMİRCE projects',
+        fxSkip: 'Skip',
+        fxReplay: 'Replay',
+        fxSound: 'Sound',
+        fxOn: 'on',
+        fxOff: 'off',
         office: 'Studio',
         deep: 'In depth',
         deepNote: 'Five windows, five questions',
@@ -200,6 +210,19 @@ const c =
 
 <Book lang={lang} alternates={{ tr: '/', en: '/en/' }}>
   <!-- Siluet: İzmir merkezli bir mimarlık ofisi -->
+  <!-- Duman kurgusu oynayacaksa siluet, ilk boyamadan önce gizlenir (yanıp sönme olmasın).
+       "Hareketi azalt" ve veri tasarrufu ayarlarında kurgu hiç başlamaz. -->
+  <script is:inline>
+    (function () {
+      try {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (navigator.connection && navigator.connection.saveData) return;
+        d.classList.add('fx');
+        if (!sessionStorage.getItem('fx-seen')) d.classList.add('fx-intro');
+      } catch (e) {}
+    })();
+  </script>
   <section class="skyline" aria-labelledby="h-sky">
     <div class="sky-in">
       <h1 id="h-sky" class="sky-q"><span class="sr-only">{SITE.name} — </span><b class="qm">“</b>{c.sky1}<b>{c.sky2}</b>{c.sky3}<b class="qm">”</b></h1>
@@ -209,7 +232,17 @@ const c =
       <ul class="sky-list">
         {c.skyList.map((x) => <li>- {x}</li>)}
       </ul>
-      <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000, 3000]} sizes="(min-width: 1600px) 1488px, 94vw" loading="lazy" class="sky-img" />
+      <div class="sky-pic">
+        <Image src={skyline} alt={c.skyAlt} widths={[800, 1400, 2000, 3000]} sizes="(min-width: 1600px) 1488px, 94vw" loading="eager" class="sky-img" />
+        <!-- Duman katmanı: yalnızca süs; içerik yukarıdaki görsel ve metindir -->
+        <canvas class="sky-fx" aria-hidden="true"></canvas>
+      </div>
+      <div class="sky-ctl" hidden>
+        <button type="button" data-fx-replay data-skip={c.fxSkip} data-replay={c.fxReplay} hidden>{c.fxSkip}</button>
+        <button type="button" data-fx-sound data-on={c.fxOn} data-off={c.fxOff} aria-pressed="false">
+          <span aria-hidden="true">♪</span> {c.fxSound}: <span data-fx-sound-state>{c.fxOff}</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -368,6 +401,66 @@ const c =
   <Cta lang={lang} />
 </Book>
 
+<script>
+  const root = document.documentElement;
+  const canvas = document.querySelector<HTMLCanvasElement>('.sky-fx');
+  const img = document.querySelector<HTMLImageElement>('.sky-img');
+  const ctl = document.querySelector<HTMLElement>('.sky-ctl');
+  const again = ctl?.querySelector<HTMLButtonElement>('[data-fx-replay]');
+  const sound = ctl?.querySelector<HTMLButtonElement>('[data-fx-sound]');
+  if (ctl) ctl.hidden = false;
+
+  /* ---- Duman kurgusu ---- */
+  const off = () => root.classList.remove('fx', 'fx-intro');
+  if (canvas && img && again && root.classList.contains('fx')) {
+    import('~/scripts/smoke')
+      .then(async ({ startSmoke }) => {
+        const fx = await startSmoke({
+          canvas,
+          img,
+          intro: root.classList.contains('fx-intro'),
+          onState(s) {
+            again.textContent = (s === 'intro' ? again.dataset.skip : again.dataset.replay) || '';
+            if (s === 'idle') {
+              try {
+                sessionStorage.setItem('fx-seen', '1'); // bu oturumda bir kez oynar
+              } catch {
+                /* depolama kapalı */
+              }
+            }
+          },
+        });
+        again.hidden = false;
+        again.addEventListener('click', () => (fx.mode === 'intro' ? fx.skip() : fx.replay()));
+        (window as unknown as { __fx: typeof fx }).__fx = fx;
+      })
+      .catch(off);
+  } else off();
+
+  /* ---- Müzik: yalnızca düğmeye basılınca yüklenir ve çalar ---- */
+  if (sound) {
+    type Amb = ReturnType<typeof import('~/scripts/ambient').createAmbient>;
+    let mod: Promise<typeof import('~/scripts/ambient')> | undefined;
+    let amb: Amb | undefined;
+    const load = () => (mod ??= import('~/scripts/ambient'));
+    sound.addEventListener('pointerenter', load, { once: true });
+    sound.addEventListener('focus', load, { once: true });
+    sound.addEventListener('click', async () => {
+      const on = sound.getAttribute('aria-pressed') !== 'true';
+      sound.setAttribute('aria-pressed', String(on));
+      sound.querySelector('[data-fx-sound-state]')!.textContent = (on ? sound.dataset.on : sound.dataset.off) || '';
+      try {
+        amb ??= (await load()).createAmbient();
+        (window as unknown as { __amb: Amb }).__amb = amb;
+        if (sound.getAttribute('aria-pressed') === 'true') await amb.start();
+        else amb.stop();
+      } catch {
+        sound.hidden = true;
+      }
+    });
+  }
+</script>
+
 <style>
   /* ---------- Siluet ---------- */
   /* Fon yok: siluet sayfanın kendi kâğıdı ve ızgarası üzerinde durur */
@@ -383,10 +476,66 @@ const c =
     border-bottom: 1px solid var(--ink);
     container-type: inline-size;
   }
+  .sky-pic {
+    position: relative;
+  }
   .sky-img {
     display: block;
     width: 100%;
     height: auto;
+  }
+  /* Duman tuvali görselin tam üstünde durur; tıklamayı engellemez */
+  .sky-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* Kurgu oynarken silueti tuval çizer; asıl görsel yerinde ama görünmez.
+     Betik herhangi bir nedenle başlayamazsa görsel 6 sn sonra kendiliğinden gelir. */
+  :global(html.fx-intro) .sky-img {
+    opacity: 0;
+  }
+  :global(html.fx-intro:not(.fx-run)) .sky-img {
+    animation: fx-safe 0.6s 6s both;
+  }
+  @keyframes fx-safe {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .sky-ctl {
+    position: absolute;
+    right: 0;
+    top: 2.5%;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+  }
+  .sky-ctl button {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .sky-ctl button:hover,
+  .sky-ctl button[aria-pressed='true'] {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .sky-ctl button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
   /* Metin, görseldeki yerine oturur (2000 × 831 tuvale göre) */
   .sky-q {
@@ -467,8 +616,14 @@ const c =
       font-size: 0.625rem;
     }
     /* Telefonda siluet kırpılmaz: tamamı, kenardan kenara görünür */
-    .sky-img {
+    .sky-pic {
       margin-top: 20px;
+    }
+    .sky-ctl {
+      top: 0;
+    }
+    .sky-ctl button {
+      min-height: 40px;
     }
   }
 
