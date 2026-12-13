@@ -11,7 +11,7 @@ import Book from '~/layouts/Book.astro';
 import skyline from '~/assets/skyline/skyline.webp';
 import Strips from '~/components/Strips.astro';
 import Cta from '~/components/Cta.astro';
-import { latest, SLOTS } from '~/data/latest';
+import { latest } from '~/data/latest';
 import { sectors, sectorUrl, preInvest, preInvestUrl } from '~/data/expertise';
 import Name from '~/components/Name.astro';
 import Scales from '~/components/Scales.astro';
@@ -114,8 +114,9 @@ const c =
   lang === 'tr'
     ? {
         intro: 'DEMİRCE, 1999’da başlayan mimari yolculuğunu disiplinlerarası ve iş birliğine dayalı bir üretim anlayışıyla sürdürür. Her tasarım problemine araştırmayla başlar; hazır cevaplarla değil, o yere ve o işe özgü fikirlerle ilerler. İç mekândan kentsel tasarıma uzanan her ölçekte işverenin istek ve ihtiyaçlarını gözetir. Mimari proje üretimini Türkiye’nin farklı kentlerinden yurt dışındaki projelere taşımıştır.',
-        latest: 'Son projeler',
-        latestNote: 'En yeni solda',
+        latest: 'Masaüstü projeleri',
+        latestPause: 'Akışı durdur',
+        latestPlay: 'Akışı sürdür',
         latestOpen: 'aç',
         skySub: 'Otel, konut ve karma kullanım.',
         trustA: 'Ödüller',
@@ -155,8 +156,9 @@ const c =
       }
     : {
         intro: 'DEMİRCE continues the architectural journey it began in 1999 with an interdisciplinary, collaborative way of working. Every design problem starts with research and moves forward with ideas specific to the place and the brief, not ready-made answers. At every scale, from interiors to urban design, it keeps the client’s wishes and needs in view. Its architectural work extends from cities across Türkiye to projects abroad.',
-        latest: 'Latest projects',
-        latestNote: 'Newest on the left',
+        latest: 'On the desk',
+        latestPause: 'Pause',
+        latestPlay: 'Play',
         latestOpen: 'open',
         skySub: 'Hospitality, housing and mixed use.',
         trustA: 'Awards',
@@ -231,7 +233,7 @@ const c =
   </section>
 
   <!-- Son projeler: en yeni solda -->
-  <Strips lang={lang} id="h-latest" title={c.latest} note={c.latestNote} items={latest} slots={SLOTS} open={c.latestOpen} />
+  <Strips lang={lang} id="h-latest" title={c.latest} items={latest} open={c.latestOpen} pause={c.latestPause} play={c.latestPlay} />
 
   <!-- +12,80 · Derinlemesine: pencereler -->
   <section class="wrap section floor" aria-labelledby="h-deep">

@@ -1,8 +1,9 @@
 ---
 /**
- * ŞERİTLER — "Son projeler" akordiyonu: açık olan öğe geniş panel, diğerleri
- * dar dikey şeritler. Üzerine gelince / tıklayınca / klavyeyle şerit açılır.
- * Boş yuvalar kesikli çerçeveli. Sayfanın kendi kâğıdı üzerinde durur.
+ * ŞERİTLER — "Masaüstü projeleri" akordiyonu. Sayfa genişliğinin tamamını
+ * kullanır: açık olan öğe geniş panel, diğerleri dar dikey şeritlerdir.
+ * Slayt gibi kendiliğinden ilerler; üzerine gelince / tıklayınca / klavyeyle
+ * de açılır. Açık panel renkli, kapalı şeritler gri tonlamalıdır.
  */
 import { Image } from 'astro:assets';
 import type { StripItem } from '~/data/latest';
@@ -13,28 +14,28 @@ interface Props {
   lang: Lang;
   id: string;
   title: string;
-  note: string;
   items: StripItem[];
-  slots: number;
   open: string;
+  /** Otomatik akışı durdur / sürdür düğmesinin etiketleri */
+  pause: string;
+  play: string;
+  /** Bir panelin açık kaldığı süre (ms) */
+  interval?: number;
 }
-const { lang, id, title, note, items, slots, open } = Astro.props;
-/** Geniş panel, dar şeridin kaç katı (tasarımdaki 413 / 120) */
-const WIDE = 3.44;
-/* Boş yuva gösterilmez; şerit, tasarımdaki oranını korumak için
-   toplam yuva sayısına (slots) göre genişler */
-const used = Math.min(items.length, slots);
-const rowW = `${(((WIDE + used - 1) / (WIDE + slots - 1)) * 100).toFixed(2)}%`;
-const capW = `${((WIDE / (WIDE + used - 1)) * 100).toFixed(2)}%`;
+const { lang, id, title, items, open, pause, play, interval = 4500 } = Astro.props;
+/** Geniş panel, dar şeridin kaç katı */
+const WIDE = 7.5;
 const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
 ---
 
-<section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE};--cap:${capW};--row:${rowW};--ratio:${((WIDE + used - 1) * 120) / 731}`}>
+<section class="wrap strips" aria-labelledby={id} style={`--wide:${WIDE}`}>
   <header class="st-head">
     <h2 id={id}>{title}</h2>
-    <span aria-hidden="true">← {note}</span>
+    <button type="button" class="st-toggle" data-acc-toggle data-pause={pause} data-play={play} aria-label={pause} hidden>
+      <span aria-hidden="true">❙❙</span>
+    </button>
   </header>
-  <ol class="st-row" data-acc>
+  <ol class="st-row" data-acc data-interval={interval}>
     {
       items.map((it, i) => (
         <li class={`st ${i === 0 ? 'is-open' : ''} ${it.image.width < 300 ? 'is-thin' : ''}`}>
@@ -64,10 +65,14 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-acc]').forEach((row) => {
-    const items = [...row.querySelectorAll<HTMLElement>('.st:not(.st-ph)')];
-    const cap = row.parentElement!;
-    const name = cap.querySelector<HTMLElement>('[data-cap-name]');
-    const year = cap.querySelector<HTMLElement>('[data-cap-year]');
+    const items = [...row.querySelectorAll<HTMLElement>('.st')];
+    const root = row.parentElement!;
+    const cap = root.querySelector<HTMLElement>('.st-cap');
+    const name = root.querySelector<HTMLElement>('[data-cap-name]');
+    const year = root.querySelector<HTMLElement>('[data-cap-year]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-acc-toggle]');
+    const every = Number(row.dataset.interval) || 4500;
+
     const show = (li: HTMLElement) => {
       if (li.classList.contains('is-open')) return;
       items.forEach((x) => {
@@ -79,12 +84,52 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
       if (name) name.innerHTML = b.dataset.name || '';
       if (year) year.textContent = b.dataset.year || '';
     };
+
+    /* ---- Otomatik akış: slayt gibi sıradaki paneli açar ----
+       Ekranda değilken, sekme gizliyken, üzerine gelinmiş ya da odaklanmışken
+       ve ziyaretçi durdurmuşken bekler. "Hareketi azalt" ayarında hiç başlamaz. */
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let stopped = still; // ziyaretçinin (ya da sistem ayarının) kararı
+    let hover = false;
+    let focus = false;
+    let seen = false;
+    let timer = 0;
+    const next = () => {
+      const i = items.findIndex((x) => x.classList.contains('is-open'));
+      show(items[(i + 1) % items.length]);
+    };
+    const sync = () => {
+      const run = !stopped && !hover && !focus && seen && !document.hidden && items.length > 1;
+      clearInterval(timer);
+      timer = run ? window.setInterval(next, every) : 0;
+      // Kendiliğinden değişirken ekran okuyucu her adımı okumasın
+      cap?.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    };
+    if (toggle && items.length > 1 && !still) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        stopped = !stopped;
+        toggle.setAttribute('aria-label', (stopped ? toggle.dataset.play : toggle.dataset.pause) || '');
+        toggle.querySelector('span')!.textContent = stopped ? '▷' : '❙❙';
+        sync();
+      });
+    }
+    new IntersectionObserver(([e]) => ((seen = e.isIntersecting), sync()), { threshold: 0.35 }).observe(row);
+    document.addEventListener('visibilitychange', sync);
+    row.addEventListener('focusin', () => ((focus = true), sync()));
+    row.addEventListener('focusout', () => ((focus = false), sync()));
+    if (matchMedia('(hover: hover)').matches) {
+      row.addEventListener('mouseenter', () => ((hover = true), sync()));
+      row.addEventListener('mouseleave', () => ((hover = false), sync()));
+    }
+
     items.forEach((li) => {
       const b = li.querySelector<HTMLElement>('button')!;
       b.addEventListener('click', () => {
         // Açık panele ikinci tıklama: varsa proje sayfasına gider
         if (li.classList.contains('is-open') && b.dataset.href) location.href = b.dataset.href;
         else show(li);
+        sync(); // süre baştan başlar
       });
       b.addEventListener('focus', () => show(li));
       if (matchMedia('(hover: hover)').matches) li.addEventListener('mouseenter', () => show(li));
@@ -115,87 +160,39 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
     font: inherit;
     letter-spacing: inherit;
   }
-  .st-row {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 1px;
-    width: var(--row);
-    aspect-ratio: var(--ratio);
-  }
-  .st {
-    flex: 1 1 0;
-    min-width: 0;
-    position: relative;
-    overflow: hidden;
-    transition: flex-grow 0.7s var(--ease);
-  }
-  .st.is-open {
-    flex-grow: var(--wide);
-  }
-  .st button {
-    display: block;
-    width: 100%;
-    height: 100%;
+  .st-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    margin: -14px -12px -14px 0;
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
-  }
-  .st button:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: -2px;
-  }
-  .st :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  /* Asıl görseli henüz gelmemiş (yalnızca dar kesiti olan) öğe: açılınca
-     kesit kendi ölçüsünde kalır, kalan alan kesikli çerçevedir */
-  .st.is-thin.is-open {
-    outline: 1px dashed var(--ink);
-    outline-offset: -1px;
-  }
-  .st.is-thin.is-open :global(img) {
-    width: auto;
-    max-width: none;
-    object-fit: contain;
-  }
-  .st-cap {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: clamp(0.75rem, 0.55rem + 0.42vw, 1rem);
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .st-head {
-    margin-bottom: clamp(20px, 2.6vw, 44px);
-  }
-  .st-head h2 {
+    color: inherit;
     font: inherit;
-    letter-spacing: inherit;
+    letter-spacing: 0;
+    cursor: pointer;
   }
+  .st-toggle:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -6px;
+  }
+  /* Satır, sayfa genişliğinin tamamını kullanır */
   .st-row {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     gap: 1px;
-    width: var(--row);
-    aspect-ratio: var(--ratio);
+    width: 100%;
+    aspect-ratio: 2.15 / 1;
+    max-height: 82vh;
   }
   .st {
     flex: 1 1 0;
     min-width: 0;
     position: relative;
     overflow: hidden;
-    transition: flex-grow 0.7s var(--ease);
+    transition: flex-grow 0.9s var(--ease);
   }
   .st.is-open {
     flex-grow: var(--wide);
@@ -217,6 +214,11 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: filter 0.9s var(--ease);
+  }
+  /* Sırası gelip açılan panel renklidir; sitenin geri kalanı gri kalır */
+  .st.is-open :global(img) {
+    filter: none;
   }
   /* Asıl görseli henüz gelmemiş (yalnızca dar kesiti olan) öğe: açılınca
      kesit kendi ölçüsünde kalır, kalan alan kesikli çerçevedir */
@@ -229,55 +231,25 @@ const label = (it: StripItem) => (it.title ? brandSafe(it.title, lang) : '');
     max-width: none;
     object-fit: contain;
   }
-  /* Boş yuva: kesikli çerçeve, altta etiket (dar şeritte kırpılır) */
-  .st-ph {
-    margin-left: -1px;
-    border: 1px dashed var(--ink);
-    border-right-width: 0;
-  }
-  .st-ph:last-child {
-    border-right-width: 1px;
-  }
-  .st-ph span {
-    position: absolute;
-    left: 20%;
-    bottom: 3.6%;
-    white-space: nowrap;
-    font-family: var(--mono);
-    font-size: clamp(0.7rem, 0.5rem + 0.42vw, 1rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
   .st-cap {
-    width: calc(var(--row) * var(--cap) / 100%);
     min-height: 1.5em;
     margin: clamp(14px, 1.4vw, 26px) 0 0;
   }
   @media (prefers-reduced-motion: reduce) {
-    .st {
+    .st,
+    .st :global(img) {
       transition: none;
     }
   }
   @media (max-width: 760px) {
-    /* Telefonda şerit yana kayar; dokununca açılır */
+    /* Telefonda da ekran genişliğine sığar; yana kaydırma yok */
+    .strips {
+      --wide: 4.4 !important;
+    }
     .st-row {
-      width: auto;
       aspect-ratio: auto;
-      height: 113vw;
-      overflow-x: auto;
-      margin-right: calc(-1 * var(--gutter));
-      scrollbar-width: none;
-    }
-    .st {
-      flex: none;
-      width: 19vw;
-      transition: width 0.6s var(--ease);
-    }
-    .st.is-open {
-      width: 64vw;
-    }
-    .st-cap {
-      width: 64vw;
+      height: 96vw;
+      max-height: 70vh;
     }
   }
 </style>

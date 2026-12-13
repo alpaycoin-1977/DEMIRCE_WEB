@@ -137,7 +137,7 @@ Deponun varsayılan dalına her gönderimde site **https://alpaycoin-1977.github
 - [ ] **Yaklaşım metinleri** (`src/data/approach.ts`): beş ilkenin başlıkları ofisin kendi ifadeleri; kısa açıklamaları yeni yazıldı, gözden geçirin.
 - [ ] **Manifesto** (`src/views/Approach.astro`): ana fikir “Önce yer okunur”; maddeler, deneme ve Alpay Demirci imzalı söz taslaktır, onay bekliyor.
 - [ ] **Uzmanlık ve Yaklaşım metinleri** (`src/data/expertise.ts`, `src/views/Approach.astro`, `src/views/Careers.astro`): yeni yazıldı; iddiaları ve adımları gözden geçirin.
-- [ ] **Son projeler** (`src/data/latest.ts`): görseller tasarım ekran görüntüsünden kesildi; asıl görselleri, proje adlarını ve yılları ekleyin.
+- [ ] **Masaüstü projeleri** (`src/data/latest.ts`, ana sayfadaki akordiyon): sayfa genişliğini kullanır, slayt gibi kendiliğinden ilerler, açılan panel renklidir. Şimdiki görseller tasarım ekran görüntüsünden kesildi (gri, düşük çözünürlük); renkli ve yatay asıl görselleri, proje adlarını ve yılları ekleyin.
 - [ ] **Künye** (`src/data/projects.ts`): `area` (m²) ve `team` alanları eklendi; doldurulan projelerde künyede görünür.
 - [ ] **Ekip** (`src/views/Office.astro`): `people[].bio` ve `team` listesi boş; doldurulunca Ofis sayfasında görünür.
 - [ ] **SSS** (`src/views/Contact.astro`) ve **Süreç** (`src/views/Home.astro` → `steps`): cevaplar ve adımlar taslaktır; özellikle ücretlendirme, süre ve şantiye takibi ifadelerini doğrulayın.
