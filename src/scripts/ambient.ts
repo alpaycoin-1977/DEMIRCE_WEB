@@ -1,5 +1,5 @@
 /**
- * ORTAM MÜZİĞİ — duman kurgusuna eşlik eden, tarayıcıda üretilen sakin bir
+ * ORTAM MÜZİĞİ — çizgi kurgusuna eşlik eden, tarayıcıda üretilen sakin bir
  * ses dokusu (Web Audio). Ses dosyası yoktur: sayfaya yük bindirmez, telif
  * sorunu doğurmaz ve kendini tekrar etmeden sürer. Yalnızca ziyaretçi "Ses"
  * düğmesine basınca yüklenir ve çalar (tarayıcılar kendiliğinden ses
