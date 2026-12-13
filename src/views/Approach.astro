@@ -16,15 +16,15 @@ const c =
         lead: 'Önce yer okunur.',
         mfK: 'Manifesto',
         mf: [
-          'Arsa boş bir sayfa değildir. Bağlamlarıyla birlikte okunması gereken, en azından ciddi bir teknik kitaptır; bizim bakışımızda ise tekrar tekrar okunması gereken bir şiir kitabıdır.',
-          'Her yerin bir eğimi, bir güneşi, bir rüzgârı, bir komşusu vardır. Proje bunlarla başlar.',
-          'Aynı bina iki ayrı yere konmaz.',
-          'Metrekare bir sonuçtur, amaç değil.',
-          'Görsel söz verir, mekân o sözü tutar. Tutulamayacak sözü çizmeyiz.',
-          'İnsan ölçüdür. Oran, süsün yerini tutar.',
-          'Az sayıda doğru karar, çok sayıda hamleden iyidir.',
-          'Mimari, iç mekân ve çevre aynı düşüncenin ölçekleridir.',
-          'Yapı bittiğinde o yer, öncesinden daha iyi olmalıdır.',
+          { h: 'Arsa boş bir sayfa değildir.', t: 'Bağlamlarıyla birlikte okunması gereken, en azından ciddi bir teknik kitaptır; bizim bakışımızda ise tekrar tekrar okunması gereken bir şiir kitabıdır.' },
+          { h: 'Her yerin bir eğimi, bir güneşi, bir rüzgârı, bir komşusu vardır.', t: 'Bunlar projeye sonradan eklenen veriler değil, projenin ilk cümleleridir; kütle de, cephe de, boşluk da bu cümlelerin devamı olarak yazılır.' },
+          { h: 'Aynı bina iki ayrı yere konmaz.', t: 'Başka bir kentte, başka bir yamaçta işe yaramış bir plan, burada en fazla iyi bir alıntıdır; her arsa kendi metnini ister.' },
+          { h: 'Metrekare bir sonuçtur, amaç değil.', t: 'Emsal, satılabilir alan ve daire sayısı tutması gereken bir hesaptır ve ciddiye alınır; ama hesap tasarımın yerine geçtiğinde geriye yapı değil, tablo kalır.' },
+          { h: 'Görsel söz verir, mekân o sözü tutar.', t: 'Bir görsel en iyi ihtimalle bir vaattir; içinde yaşanınca karşılığı bulunmayacak hiçbir vaadi çizmeyiz.' },
+          { h: 'İnsan ölçüdür.', t: 'Bir kapının genişliğinden bir meydanın açıklığına kadar her boyut bedenle sınanır; oranı kaybolmuş bir büyüklük gösterişten öteye geçmez.' },
+          { h: 'Az sayıda doğru karar, çok sayıda hamleden iyidir.', t: 'Her karar bir sonrakini taşımak zorundadır; taşımayanı, ne kadar güzel olursa olsun, çıkarırız.' },
+          { h: 'Mimari, iç mekân ve çevre aynı düşüncenin ölçekleridir.', t: '1:5000 kent adasında verilen karar 1:20 detayda da okunabilmelidir; ölçek değişir, düşünce değişmez.' },
+          { h: 'Yapı bittiğinde o yer, öncesinden daha iyi olmalıdır.', t: 'Bir yapı bulunduğu yerden manzara, gölge, hava ve sokak alır; aldığından fazlasını geri vermeyen bir yapıyı tamamlanmış saymayız.' },
         ],
         parts: [
           { k: 'Bugün', p: ['Bugün bir yapı, arsası görülmeden tasarlanabiliyor. Aynı plan başka bir kentte, başka bir yamaçta, başka bir iklimde yeniden kullanılıyor.', 'Karar çoğu zaman bir tabloda veriliyor: emsal, satılabilir alan, daire sayısı. Geri kalan her şey o tablonun etrafına giydiriliyor. Sonra bir görsel üretiliyor. Görsel etkileyici oluyor; yapı tamamlandığında aynı etki bulunamıyor.'] },
@@ -52,15 +52,15 @@ const c =
         lead: 'First, the place is read.',
         mfK: 'Manifesto',
         mf: [
-          'A site is not a blank page. At the very least it is a serious technical book, to be read together with its contexts; in our view it is also a book of poems, to be read again and again.',
-          'Every place has a slope, a sun, a wind and a neighbour. The project starts with them.',
-          'The same building does not go on two different sites.',
-          'Floor area is a result, not a goal.',
-          'An image makes a promise and the space keeps it. We do not draw promises that cannot be kept.',
-          'The human being is the measure. Proportion takes the place of ornament.',
-          'A few right decisions are better than many moves.',
-          'Architecture, interiors and landscape are scales of the same idea.',
-          'When the building is finished, the place should be better than it was.',
+          { h: 'A site is not a blank page.', t: 'At the very least it is a serious technical book, to be read together with its contexts; in our view it is also a book of poems, to be read again and again.' },
+          { h: 'Every place has a slope, a sun, a wind and a neighbour.', t: 'These are not data added to the project later; they are its first sentences, and the mass, the façade and the void are written as their continuation.' },
+          { h: 'The same building does not go on two different sites.', t: 'A plan that worked in another city, on another slope, is at best a good quotation here; every site asks for its own text.' },
+          { h: 'Floor area is a result, not a goal.', t: 'Floor area ratio, sellable area and unit count are a calculation that has to work, and we take it seriously; but when the calculation takes the place of design, what is left is a spreadsheet, not a building.' },
+          { h: 'An image makes a promise and the space keeps it.', t: 'An image is at best a promise; we do not draw any promise that will not be found again once people live inside.' },
+          { h: 'The human being is the measure.', t: 'Every dimension, from the width of a door to the span of a square, is tested against the body; size that has lost its proportion does not get beyond display.' },
+          { h: 'A few right decisions are better than many moves.', t: 'Each decision has to carry the next one; the one that does not, however beautiful, we take out.' },
+          { h: 'Architecture, interiors and landscape are scales of the same idea.', t: 'A decision made on a 1:5000 city block should still be legible in a 1:20 detail; the scale changes, the idea does not.' },
+          { h: 'When the building is finished, the place should be better than it was.', t: 'A building takes view, shade, air and street from its place; we do not call a building finished if it does not give back more than it took.' },
         ],
         parts: [
           { k: 'Today', p: ['Today a building can be designed without anyone seeing its site. The same plan is used again in another city, on another slope, in another climate.', 'The decision is often made in a spreadsheet: floor area ratio, sellable area, number of units. Everything else is dressed around that table. Then an image is produced. The image impresses; when the building is finished, the same effect is not there.'] },
@@ -85,7 +85,7 @@ const c =
       };
 ---
 
-<Book lang={lang} title={c.title} description={`${c.lead} ${c.mf[1]} ${c.mf[2]}`} alternates={{ tr: '/yaklasim/', en: '/en/approach/' }}>
+<Book lang={lang} title={c.title} description={`${c.lead} ${c.mf[0].h} ${c.mf[2].h} ${c.mf[3].h}`} alternates={{ tr: '/yaklasim/', en: '/en/approach/' }}>
   <PageHead n="φ" label={c.title} note="1,618" title={c.title} lead={c.lead} seed="yaklasim" />
 
   <div class="wrap">
@@ -95,7 +95,10 @@ const c =
         {c.mf.map((line, i) => (
           <li>
             <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
-            <p>{line}</p>
+            <div>
+              <p class="mf-h">{line.h}</p>
+              <p class="mf-t">{line.t}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -161,16 +164,23 @@ const c =
     display: grid;
     grid-template-columns: 3.2em 1fr;
     align-items: baseline;
-    padding: 14px 0;
+    padding: 20px 0;
     border-bottom: 1px dashed var(--rule-2);
   }
-  .mf-list p {
+  .mf-h {
     max-width: 34em;
     margin: 0;
     font-size: var(--t-xl);
     font-weight: 560;
     line-height: 1.22;
     text-transform: uppercase;
+  }
+  .mf-t {
+    max-width: 44em;
+    margin: 10px 0 0;
+    font-size: var(--t-l);
+    line-height: 1.6;
+    color: var(--ink-2);
   }
   .pr-k {
     margin-top: clamp(48px, 6vw, 96px);
