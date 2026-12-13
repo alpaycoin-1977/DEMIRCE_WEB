@@ -48,7 +48,7 @@
   --t-xs: 0.75rem;
   --t-s: 0.8125rem;
   --t-m: 0.9375rem;
-  --t-l: clamp(1rem, 0.9rem + 0.35vw, 1.15rem);
+  --t-l: clamp(0.9375rem, 0.86rem + 0.2vw, 1rem);
   --t-xl: clamp(1.15rem, 0.95rem + 0.8vw, 1.6rem);
   --t-xxl: clamp(1.45rem, 1rem + 1.8vw, 2.5rem);
   --t-mega: clamp(1.9rem, 1rem + 3.4vw, 4rem);
