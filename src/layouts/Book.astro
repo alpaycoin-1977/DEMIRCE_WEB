@@ -10,7 +10,7 @@ import { SITE } from '~/data/site';
 import { approach } from '~/data/approach';
 import { projectCover } from '~/lib/images';
 import { formatCoords, brandSafe } from '~/lib/text';
-import { u, logical, postUrl, formatDate, meetingUrl, PREVIEW, type Lang } from '~/i18n/ui';
+import { u, logical, postUrl, formatDate, PREVIEW, type Lang } from '~/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -194,12 +194,6 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
     </header>
 
     <main id="icerik" tabindex="-1"><slot /></main>
-
-    <!-- Telefonda sabit alt çubuk: ara / ön görüşme -->
-    <nav class="mbar" aria-label={lang === 'tr' ? 'Hızlı iletişim' : 'Quick contact'}>
-      <a href={SITE.phoneHref}>{lang === 'tr' ? 'Ara' : 'Call'}</a>
-      <a href={meetingUrl(lang)} class="mbar-main">{lang === 'tr' ? 'Ön görüşme isteyin' : 'Request a meeting'}</a>
-    </nav>
 
     <!-- Zemin: cephe toprağa basar; ağaçlar ve insanlar ölçek verir -->
     <div class="ground" aria-hidden="true">
@@ -531,40 +525,6 @@ const coords = formatCoords(SITE.geo.lat, SITE.geo.lon, lang);
         overflow: hidden;
       }
 
-      .mbar {
-        display: none;
-      }
-      @media (max-width: 760px) {
-        .mbar {
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 40;
-          display: grid;
-          grid-template-columns: 0.382fr 0.618fr;
-          padding-bottom: env(safe-area-inset-bottom);
-          background: var(--paper);
-          border-top: 1px solid var(--ink);
-        }
-        .mbar a {
-          display: grid;
-          place-items: center;
-          min-height: 52px;
-          font-size: var(--t-s);
-          font-weight: 560;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          text-decoration: none;
-        }
-        .mbar-main {
-          background: var(--ink);
-          color: var(--paper);
-        }
-        .site-foot {
-          padding-bottom: calc(52px + env(safe-area-inset-bottom));
-        }
-      }
       .ground {
         margin-top: clamp(64px, 8vw, 120px);
         overflow: hidden;
